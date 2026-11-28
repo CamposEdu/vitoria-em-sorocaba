@@ -9,69 +9,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap">
 <style>
-/* Layout: um console único. Tela do jogo em 3:2 no centro, HUD em cima, controles de toque embaixo. Visual noturno fixo (tema único). */
+/* Layout: um console único. Tela do jogo em 3:2 no centro, HUD em cima, controles de toque embaixo. Visual aconchegante de madeira e pergaminho (tema único). */
 :root{
-  --bg:#1d1426;
-  --panel:#2c1f39;
-  --edge:#43305a;
-  --ink:#f7eedb;
-  --muted:#bba9cc;
+  --bg:#2b1d14;
+  --wood:#8a5a32;
+  --woodDark:#5a3a22;
+  --woodLight:#c08850;
+  --parch:#f6e7c1;
+  --parchDark:#e3cc98;
+  --ink:#3b2416;
+  --cream:#fbf1d8;
+  --muted:#d8c09a;
   --ipe:#f5c518;
   --acai:#6b2d6b;
-  --rose:#ff7a9c;
+  --rose:#e0566f;
   --font:"Pixelify Sans", ui-monospace, "Cascadia Mono", "Courier New", monospace;
   color-scheme:dark;
 }
 html,body{height:100%}
 body{
-  background:var(--bg);color:var(--ink);font-family:var(--font);
+  background:var(--bg);color:var(--cream);font-family:var(--font);
   padding-left:max(16px, env(safe-area-inset-left,0px));
   padding-right:max(16px, env(safe-area-inset-right,0px));
   padding-block:12px;
   display:flex;flex-direction:column;align-items:center;gap:10px;
   overflow-x:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;
 }
-.hud{width:100%;max-width:720px;display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
-.hud .place{color:var(--ipe);font-weight:700;font-size:17px}
-.hud .obj{color:var(--ink)}
-.hud .right{display:flex;gap:12px;align-items:center;font-variant-numeric:tabular-nums}
-.mute{font:inherit;font-size:14px;color:var(--muted);background:var(--panel);border:2px solid var(--edge);border-radius:6px;padding:2px 8px;cursor:pointer}
+.hud{width:100%;max-width:720px;display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:15px;color:var(--muted);background:var(--wood);border:3px solid var(--woodDark);border-radius:6px;padding:6px 12px;box-shadow:inset 0 2px 0 var(--woodLight),0 3px 0 rgba(0,0,0,.3)}
+.hud .place{color:var(--ipe);font-weight:700;font-size:17px;text-shadow:1px 1px 0 var(--woodDark)}
+.hud .obj{color:var(--cream)}
+.hud .right{display:flex;gap:12px;align-items:center;font-variant-numeric:tabular-nums;color:var(--cream)}
+.mute{font:inherit;font-size:14px;color:var(--ink);background:var(--parch);border:2px solid var(--woodDark);border-radius:4px;padding:1px 8px;cursor:pointer}
 .mute:focus-visible,.pad:focus-visible,.round:focus-visible,.start:focus-visible,.choice:focus-visible{outline:2px solid var(--ipe);outline-offset:2px}
-.screen{position:relative;width:100%;max-width:720px;aspect-ratio:3/2;background:#000;border:4px solid var(--edge);border-radius:8px;overflow:hidden;box-shadow:0 0 0 4px var(--panel)}
+.screen{position:relative;width:max-content;max-width:none;background:#000;border:5px solid var(--woodDark);border-radius:6px;overflow:hidden;box-shadow:0 0 0 3px var(--wood),0 0 0 6px var(--woodDark),0 6px 0 6px rgba(0,0,0,.3)}
 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
-.dialog{position:absolute;left:3%;right:3%;bottom:4%;background:rgba(29,20,38,.95);border:3px solid var(--ink);border-radius:6px;padding:8px 14px 10px;font-size:clamp(14px,2.7vw,20px);line-height:1.35;min-height:26%;cursor:pointer}
-.dialog .who{color:var(--ipe);font-weight:700;font-size:.9em;letter-spacing:.03em}
-.dialog .next{position:absolute;right:10px;bottom:4px;color:var(--ipe);animation:blink 1s steps(2) infinite}
+#game{width:720px;height:480px}
+.dialog{position:absolute;left:2%;right:2%;bottom:3%;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--parch);color:var(--ink);border:4px solid var(--wood);border-radius:4px;box-shadow:inset 0 0 0 2px var(--parchDark),0 0 0 2px var(--woodDark);padding:12px 14px 12px;font-size:clamp(14px,2.7vw,20px);line-height:1.35;min-height:28%;cursor:pointer}
+.dialog .portrait{width:60px;height:60px;background:var(--parchDark);border:3px solid var(--wood);box-shadow:0 0 0 2px var(--woodDark);image-rendering:pixelated;image-rendering:crisp-edges}
+.dialog .dbody{min-width:0}
+.dialog .who{position:absolute;top:-1.3em;left:12px;background:var(--wood);color:var(--cream);font-weight:700;font-size:.85em;letter-spacing:.03em;padding:1px 10px;border:3px solid var(--woodDark);border-bottom:0;border-radius:4px 4px 0 0}
+.dialog .next{position:absolute;right:10px;bottom:4px;color:var(--rose);animation:blink 1s steps(2) infinite}
 .choices{display:flex;flex-direction:column;gap:2px;margin-top:6px}
-.choice{font:inherit;color:var(--ink);background:transparent;border:0;text-align:left;padding:2px 4px;cursor:pointer;border-radius:4px}
-.choice.sel{color:var(--ipe);background:rgba(245,197,24,.08)}
+.choice{font:inherit;color:var(--ink);background:transparent;border:0;text-align:left;padding:2px 4px;cursor:pointer;border-radius:3px;overflow-wrap:anywhere}
+.choice.sel{color:#b0283c;background:rgba(176,40,60,.1)}
 .choice.sel::before{content:"▶ "}
-.banner{position:absolute;top:5%;left:50%;transform:translateX(-50%);background:rgba(29,20,38,.92);border:2px solid var(--ipe);color:var(--ipe);padding:3px 12px;border-radius:4px;font-size:clamp(13px,2.4vw,18px);font-weight:700;white-space:nowrap;transition:opacity .6s}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:rgba(29,20,38,.55)}
-.overlay h1{margin:0;font-size:clamp(38px,10vw,84px);line-height:1;color:var(--ipe);text-shadow:4px 4px 0 var(--acai);letter-spacing:.02em}
-.overlay p{margin:0;font-size:clamp(14px,2.8vw,20px)}
-.overlay .small{font-size:clamp(12px,2.2vw,15px);color:var(--muted)}
-.start{font:inherit;font-weight:700;font-size:clamp(15px,3vw,20px);color:var(--bg);background:var(--ipe);border:0;border-radius:6px;padding:8px 18px;cursor:pointer;box-shadow:0 4px 0 #a07c00;animation:pulse 1.6s ease-in-out infinite}
-#end{background:rgba(29,20,38,.82);opacity:0;transition:opacity 1.2s}
+.banner{position:absolute;top:5%;left:50%;transform:translateX(-50%);background:var(--parch);border:3px solid var(--wood);box-shadow:0 0 0 2px var(--woodDark);color:var(--ink);padding:3px 14px;border-radius:4px;font-size:clamp(13px,2.4vw,18px);font-weight:700;white-space:nowrap;transition:opacity .6s}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:rgba(43,29,20,.45)}
+.overlay h1{margin:0;font-size:clamp(38px,10vw,84px);line-height:1;color:var(--ipe);text-shadow:3px 0 0 var(--woodDark),-3px 0 0 var(--woodDark),0 3px 0 var(--woodDark),0 -3px 0 var(--woodDark),5px 6px 0 var(--woodDark);letter-spacing:.02em}
+.overlay p{margin:0;font-size:clamp(14px,2.8vw,20px);color:var(--cream);text-shadow:2px 2px 0 var(--woodDark)}
+.overlay .small{font-size:clamp(12px,2.2vw,15px);color:var(--parch)}
+.start{font:inherit;font-weight:700;font-size:clamp(15px,3vw,20px);color:var(--ink);background:var(--parch);border:3px solid var(--wood);border-radius:4px;padding:6px 18px;cursor:pointer;box-shadow:0 0 0 2px var(--woodDark),0 5px 0 2px var(--woodDark);animation:pulse 1.6s ease-in-out infinite}
+#end{background:rgba(43,29,20,.82);opacity:0;transition:opacity 1.2s}
 #end.show{opacity:1}
-#end .big{font-size:clamp(28px,7vw,56px);color:var(--rose);font-weight:700;text-shadow:3px 3px 0 var(--acai)}
+#end .big{font-size:clamp(28px,7vw,56px);color:var(--rose);font-weight:700;text-shadow:3px 3px 0 var(--woodDark)}
 .controls{display:none;width:100%;max-width:720px;justify-content:space-between;align-items:center;padding:4px 4px 8px}
 .dpad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:3px}
-.pad{background:var(--panel);border:2px solid var(--edge);color:var(--ink);border-radius:10px;font:inherit;font-size:22px;touch-action:none}
-.pad:active,.round:active{filter:brightness(1.4)}
+.pad{background:var(--wood);border:3px solid var(--woodDark);color:var(--cream);border-radius:8px;font:inherit;font-size:22px;touch-action:none;box-shadow:inset 0 2px 0 var(--woodLight)}
+.pad:active,.round:active{filter:brightness(1.25)}
 .ab{display:flex;gap:16px;align-items:center}
-.round{width:70px;height:70px;border-radius:50%;font:inherit;font-weight:700;font-size:24px;border:0;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.round{width:70px;height:70px;border-radius:50%;font:inherit;font-weight:700;font-size:24px;border:3px solid var(--woodDark);touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .round small{font-size:11px;font-weight:400}
-.round.a{background:var(--rose);color:var(--bg);box-shadow:0 4px 0 #b84d6a;transform:translateY(-14px)}
-.round.b{background:var(--ipe);color:var(--bg);box-shadow:0 4px 0 #a07c00}
+.round.a{background:var(--rose);color:var(--cream);box-shadow:0 4px 0 var(--woodDark);transform:translateY(-14px)}
+.round.b{background:var(--ipe);color:var(--ink);box-shadow:0 4px 0 var(--woodDark)}
 .hint{max-width:720px;width:100%;font-size:14px;color:var(--muted);text-align:center}
-.hint kbd{font-family:var(--font);background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:0 5px;color:var(--ink)}
+.hint kbd{font-family:var(--font);background:var(--wood);border:2px solid var(--woodDark);border-radius:4px;padding:0 5px;color:var(--cream)}
 @media (pointer:coarse){.controls{display:flex}.hint{display:none}}
 @keyframes blink{50%{opacity:0}}
 @keyframes pulse{50%{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.start,.dialog .next{animation:none}}
 </style>
-
 </head>
 <body>
 <div class="hud">
@@ -84,8 +90,11 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated;image-rend
   <div class="banner" id="banner" hidden></div>
   <div class="dialog" id="dialog" hidden>
     <div class="who" id="dWho"></div>
-    <div id="dText"></div>
-    <div class="choices" id="dChoices"></div>
+    <canvas class="portrait" id="dPortrait" width="20" height="20" hidden></canvas>
+    <div class="dbody">
+      <div id="dText"></div>
+      <div class="choices" id="dChoices"></div>
+    </div>
     <span class="next" id="dNext">▼</span>
   </div>
   <div class="overlay" id="title">
@@ -146,7 +155,7 @@ const CONFIG = {
 /* ========================= base ========================= */
 const TILE = 16, COLS = 15, ROWS = 10, W = 240, H = 160;
 const cv = document.getElementById('game');
-const ctx = cv.getContext('2d');
+let ctx = cv.getContext('2d');
 ctx.imageSmoothingEnabled = false;
 const $ = id => document.getElementById(id);
 function R(x, y, w, h, c){ ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); }
@@ -308,77 +317,1771 @@ const keys = { up:false, down:false, left:false, right:false };
 
 /* ========================= paletas ========================= */
 const PAL = {
-  vitoria:  { hair:'#211a2a', hairHi:'#4a3d5c', skin:'#f0c9a8', shirt:'#7a2238', pants:'#2a2433', long:true, wavy:true, bangs:true, lips:'#c0283c', clip:'#f5c518' },
-  edu:      { hair:'#3a271b', hairHi:'#5a4030', skin:'#f0cfb4', shirt:'#2a2830', pants:'#34384a', long:false, bangs:true, messy:true, glasses:'#c9a26a', phones:true },
-  atendente:{ hair:'#5a2a1a', skin:'#d9a07a', shirt:'#6b2d6b', pants:'#2a2a38', long:true },
-  cliente:  { hair:'#d0a050', skin:'#f0c8a0', shirt:'#f08aa0', pants:'#3a3a5a', long:true },
-  barista:  { hair:'#1a1a1a', skin:'#f0d0b0', shirt:'#3a3a3a', pants:'#3a2a20', long:false },
-  walker:   { hair:'#9a9a9a', skin:'#e0b090', shirt:'#c06030', pants:'#4a4a5a', long:false },
-  sims:     { hair:'#c08040', skin:'#f0c8a0', shirt:'#40a060', pants:'#30304a', long:true },
-  gamer:    { hair:'#1a1a1a', skin:'#c8906a', shirt:'#b02030', pants:'#202030', long:false },
-  bruxa:    { hair:'#ff8a1f', skin:'#b8e08a', shirt:'#3a1a4a', pants:'#2a1a3a', long:true, hat:'#3a1a4a' },
+  vitoria:  { hair:'#2e2a46', skin:'#f8cca8', eye:'#7a4426', shirt:'#2e2a3a', pants:'#3a5494', shoes:'#6a3a24', long:true, straight:true, bangs:true, lips:'#d0606a', tee:'#b8b4c6', necklace:'#f2c440' },
+  edu:      { hair:'#5e3c26', skin:'#f4caa8', eye:'#5a3a26', shirt:'#2e3a58', pants:'#3c4058', shoes:'#3e2c24', style:'messy', outfit:'stripes', trim:'#c8d2e6' },
+  atendente:{ hair:'#a8462a', skin:'#dca07a', eye:'#4a2a1a', shirt:'#7a2a8a', pants:'#3c2c50', style:'ponytail', tie:'#f5c518', lips:'#c0505a', outfit:'apron', apron:'#f4eef6', logo:'#8a3a9a' },
+  cliente:  { hair:'#eebc54', skin:'#f8cca8', eye:'#3a7ab0', shirt:'#f6f0e4', pants:'#e2587e', style:'pigtails', tie:'#ff7aa0', skirt:true, lips:'#e0707a', outfit:'collar', trim:'#f27ca2' },
+  barista:  { hair:'#3a2a26', skin:'#f4d2b0', eye:'#3a2a20', shirt:'#ece6da', pants:'#5a3c26', style:'quiff', beard:true, outfit:'apron', apron:'#2e6a4a' },
+  walker:   { hair:'#c4c4cc', skin:'#e4b290', eye:'#3a4a6a', shirt:'#d86a32', pants:'#4c4c70', style:'bald', mustache:true, outfit:'polo', trim:'#f6efe0' },
+  sims:     { hair:'#e0602a', skin:'#f8cca8', eye:'#3a8a5a', shirt:'#44b464', pants:'#34345a', style:'bob', lips:'#d0606a', print:'plumbob', printColor:'#c8f08a' },
+  gamer:    { hair:'#2c2430', skin:'#a8704c', eye:'#2a1a14', shirt:'#c82c3c', pants:'#2c2c44', style:'afro', print:'controller', printColor:'#f0ecf4' },
+  bruxa:    { hair:'#ff8a1f', skin:'#b8e08a', eye:'#a02040', shirt:'#4a1e5e', pants:'#2e1c42', long:true, hat:'#4a1e5e', lips:'#6a2a5a', outfit:'robe', trim:'#ff8a1f' },
   fantasma: { hair:'#f4f0f7', skin:'#f4f0f7', shirt:'#f4f0f7', pants:'#f4f0f7', long:true },
-  seguranca:{ hair:'#1a1a1a', skin:'#c8906a', shirt:'#20283a', pants:'#20283a', long:false }
+  seguranca:{ hair:'#2c2430', skin:'#cc926c', eye:'#2a1a14', shirt:'#2a3656', pants:'#232c48', style:'buzz', shades:true, outfit:'suit' },
+  amiga:    { hair:'#e2aa52', skin:'#f4d2b0', eye:'#4a7a3a', shirt:'#4ab4a4', pants:'#8a5aa8', style:'wavy', band:'#ff8aa0', skirt:true, lips:'#d0707a', print:'heart', printColor:'#ff8aa0' }
 };
-const OUT = '#1a1020';
+const OUT = '#3b2416';
+function shade(hex, f){
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f))));
+  return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+}
 
 /* ========================= desenho: personagens ========================= */
-function drawPerson(cx, fy, dir, frame, pal){
-  const x = Math.round(cx) - 6, y = Math.round(fy) - 17;
-  const flip = dir === 'left', side = dir === 'left' || dir === 'right';
-  const oy = frame === 1 ? 1 : 0;
-  const P = (rx, ry, w, h, c) => R(flip ? x + (12 - rx - w) : x + rx, y + ry, w, h, c);
-  R(x + 1, fy - 1, 10, 2, 'rgba(0,0,0,.25)');
-  const la = frame < 0 ? 4 : (frame ? 3 : 4), lb = frame < 0 ? 4 : (frame ? 4 : 3);
-  const parts = [];
-  parts.push([3, 12, 2, la, pal.pants], [7, 12, 2, lb, pal.pants]);
-  if (pal.long) parts.push(pal.wavy ? [0, 2 + oy, 12, dir === 'up' ? 9 : 8, pal.hair] : [1, 2 + oy, 10, dir === 'up' ? 10 : 9, pal.hair]);
-  parts.push([2, 8 + oy, 8, 5, pal.shirt]);
-  if (!side) parts.push([1, 9 + oy, 1, 3, pal.skin], [10, 9 + oy, 1, 3, pal.skin]);
-  parts.push([2, 1 + oy, 8, 7, pal.skin]);
-  if (dir === 'up') parts.push([2, 0 + oy, 8, 7, pal.hair]);
-  else parts.push([2, 0 + oy, 8, pal.bangs ? 4 : 3, pal.hair]);
-  for (const p of parts) P(p[0] - 1, p[1] - 1, p[2] + 2, p[3] + 2, OUT);
-  for (const p of parts) P(p[0], p[1], p[2], p[3], p[4]);
-  if (pal.wavy){ P(0, 10 + oy, 1, 1, OUT); P(11, 10 + oy, 1, 1, OUT); P(0, 11 + oy, 2, 1, pal.hair); P(10, 11 + oy, 2, 1, pal.hair); }
-  if (pal.messy){ P(5, -2 + oy, 1, 2, pal.hair); P(7, -2 + oy, 2, 1, pal.hair); P(3, -1 + oy, 1, 1, pal.hair); }
-  if (pal.hairHi) P(dir === 'up' ? 4 : 3, 1 + oy, 3, 1, pal.hairHi);
-  const g = pal.glasses;
-  if (dir === 'down'){
-    P(2, 3 + oy, 1, 2, pal.hair); P(9, 3 + oy, 1, 2, pal.hair);
-    if (pal.bangs){ P(4, 4 + oy, 1, 1, pal.hair); P(6, 4 + oy, 1, 1, pal.hair); }
-    P(4, 5 + oy, 1, 1, OUT); P(7, 5 + oy, 1, 1, OUT);
-    if (g){ P(3, 4 + oy, 3, 1, g); P(6, 4 + oy, 3, 1, g); P(3, 5 + oy, 1, 1, g); P(5, 5 + oy, 2, 1, g); P(8, 5 + oy, 1, 1, g); P(3, 6 + oy, 3, 1, g); P(6, 6 + oy, 3, 1, g); }
-    else {
-      P(4, 4 + oy, 1, 1, OUT); P(7, 4 + oy, 1, 1, OUT);
-      if (pal.lips){ P(3, 4 + oy, 1, 1, OUT); P(8, 4 + oy, 1, 1, OUT); }
-      P(3, 6 + oy, 1, 1, '#f08a9a'); P(8, 6 + oy, 1, 1, '#f08a9a');
-    }
-    if (pal.lips) P(5, 7 + oy, 2, 1, pal.lips);
-    if (pal.clip) P(8, 0 + oy, 2, 2, pal.clip);
-    if (pal.phones){ P(1, -1 + oy, 10, 1, '#121016'); P(0, 3 + oy, 2, 4, '#121016'); P(10, 3 + oy, 2, 4, '#121016'); P(1, 4 + oy, 1, 2, '#d0283c'); P(10, 4 + oy, 1, 2, '#d0283c'); }
-  } else if (side){
-    P(2, 3 + oy, 3, 3, pal.hair);
-    P(8, 5 + oy, 1, 1, OUT);
-    if (g){ P(7, 4 + oy, 3, 1, g); P(7, 6 + oy, 3, 1, g); P(9, 5 + oy, 1, 1, g); P(5, 4 + oy, 2, 1, g); }
-    else P(8, 6 + oy, 1, 1, '#f08a9a');
-    if (pal.lips) P(9, 7 + oy, 1, 1, pal.lips);
-    P(6, 9 + oy, 2, 3, pal.skin);
-    if (pal.clip) P(3, 0 + oy, 2, 2, pal.clip);
-    if (pal.phones){ P(3, -1 + oy, 4, 1, '#121016'); P(4, 3 + oy, 3, 4, '#121016'); P(5, 4 + oy, 1, 2, '#d0283c'); }
-  } else {
-    if (pal.clip) P(3, 1 + oy, 2, 2, pal.clip);
-    if (pal.phones){ P(1, -1 + oy, 10, 1, '#121016'); P(0, 3 + oy, 2, 4, '#121016'); P(10, 3 + oy, 2, 4, '#121016'); }
+// Sprites 16x32 no estilo fazendinha: cabeça ~14px, rosto estreito emoldurado pelo cabelo,
+// olhinhos 1x2 com íris colorida, braços soltos do tronco, mãos à mostra, pernas curtas.
+// Contorno automático na cor escura do pixel vizinho (nada de preto puro).
+const SPR = {
+  down: [
+    '................',
+    '.....ssssss.....',
+    '...ssssssssss...',
+    '..ssssssssssss..',
+    '..ssssssssssss..',
+    '..ssssssssssss..',
+    '..ssssssssssss..',
+    '..ssssssssssss..',
+    '..sslllsslllss..',
+    '..ssyiissiiyss..',
+    '..sbxjjssjjxbS..',
+    '...sssssssssS...',
+    '....SSssssSS....',
+    '......SSSS......',
+    '....cccSSccc....',
+    '...Lccccccccc...',
+    '..LLOccccccOCC..',
+    '..LLOccccccOCC..',
+    '..ssOccccccOSs..',
+    '..ssOccccccOSs..',
+    '..ssOccccccOSs..',
+    '..ssOcccccCOSs..',
+    '..ssOCCCCCCOSs..'],
+  up: [
+    '................',
+    '.....ssssss.....',
+    '...ssssssssss...',
+    '..ssssssssssss..',
+    '..ssssssssssss..',
+    '..ssssssssssss..',
+    '..ssssssssssss..',
+    '..ssssssssssss..',
+    '..sssssssssssS..',
+    '..sssssssssssS..',
+    '..sssssssssssS..',
+    '...sssssssssS...',
+    '....SSssssSS....',
+    '......SSSS......',
+    '....cccccccc....',
+    '...Lccccccccc...',
+    '..LLOccccccOCC..',
+    '..LLOccccccOCC..',
+    '..ssOccccccOSs..',
+    '..ssOcccCccOSs..',
+    '..ssOccccccOSs..',
+    '..ssOcccccCOSs..',
+    '..ssOCCCCCCOSs..'],
+  side: [
+    '................',
+    '.....ssssss.....',
+    '....ssssssss....',
+    '...ssssssssss...',
+    '...ssssssssss...',
+    '...ssssssssss...',
+    '...ssssssssss...',
+    '...ssssssssss...',
+    '...ssssslllss...',
+    '...ssssliisss...',
+    '...sssssxjbss...',
+    '....ssssssssS...',
+    '.....SSsssSS....',
+    '......SSS.......',
+    '.....cccccc.....',
+    '....ccccccc.....',
+    '....cOLLCcc.....',
+    '....cOLLCcc.....',
+    '....cOssCcc.....',
+    '....cOssCcc.....',
+    '....COssCCC.....',
+    '....COssCCC.....',
+    '....CCCCCCC.....']
+};
+const HAIR = {
+  wavy: {
+    down: [
+      '....hhhhhhhh....',
+      '..hhhHHhhhhhhh..',
+      '.hhhHHhhhhhhdhh.',
+      '.hhHhhhhhhhhhdhh',
+      'hhhhhhhdhhhhhdhh',
+      'hhhhhhhhhhdhhhhh',
+      'hhhhdhhdhhdhhhhh',
+      'hhhd...d.....dhh',
+      'hhd...........dh',
+      'hHd...........dh',
+      'hhh...........hh',
+      'hHd...........dh',
+      'hhhd.........dhh',
+      'hhHh.........hHh',
+      'hhhd.........dhh',
+      'hHhh.........hhh',
+      'hhhd.........dhh',
+      'hd............dh',
+      'hh............hh',
+      'hd............dh',
+      '.d............d.'],
+    up: [
+      '....hhhhhhhh....',
+      '..hhhHHHhhhhhh..',
+      '.hhHHHhhhhhhhhh.',
+      '.hhHhhhhhhhhhhhh',
+      'hhhhhhhhhhhhhhhh',
+      'hhhhhhdhhhhdhhhh',
+      'hhhhhdhhhhhhdhhh',
+      'hhhhdhhhhhhhhdhh',
+      'hhHhdhhhHhhhhdhh',
+      'hhHhdhhHhhhhhdhh',
+      'hhhhhdhHhhhhdhHh',
+      'hhhhhdhhhhhhdhHh',
+      'hhhhhhdhhhhhdhhh',
+      '.hhHhhdhhHhhdhh.',
+      '..hHhhdhhHhhdh..',
+      '...hhhdhhhhdhh..',
+      '...hhhhdhhhdhh..',
+      '...hHhhdhhhdHh..',
+      '...hhhhdhhhdhh..',
+      '...dhhdhhdhhdd..',
+      '....d..d..d.....'],
+    side: [
+      '....hhhhhhh.....',
+      '..hhhHHhhhhhh...',
+      '.hhhHHhhhhhhhh..',
+      '.hhHhhhhhhhhhhh.',
+      'hhhhhhhhhhhhhdh.',
+      'hhhhhhhhhhdhhd..',
+      'hhhhhhhhd..d.d..',
+      'hhhhhhhd........',
+      'hHhhhhd.........',
+      'hhhhhhd.........',
+      'hhHhhd..........',
+      'hhhhhd..........',
+      'hhhhd...........',
+      'hHhhd...........',
+      'hhhhd...........',
+      'hhhd............',
+      'hHhd............',
+      'hhhd............',
+      'hhd.............',
+      'hd..............',
+      '.d..............']
+  },
+  long: {
+    down: [
+      '................',
+      '....hhhhhhhh....',
+      '...hhHHhhhhhh...',
+      '..hhHHhhhhhhhh..',
+      '..hhHhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhdhhhhhhh.',
+      '.hhhd.......dhh.',
+      '.hhd.........dh.',
+      '.hhd.........dh.',
+      '.hhd.........dh.',
+      '.hhd.........dh.',
+      '.hhd.........dh.',
+      '.hhh.........hh.',
+      '.hhh.........hh.',
+      '.hhd.........dh.',
+      '.hhd.........dh.',
+      '.hd...........d.',
+      '.dd...........d.'],
+    up: [
+      '................',
+      '....hhhhhhhh....',
+      '...hhHHhhhhhh...',
+      '..hhHHhhhhhhhh..',
+      '..hhHhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '..hhhhhhhhhhhh..',
+      '...hhhhhhhhhh...',
+      '...hhhhhhhhhh...',
+      '...hhhhhhhhhh...',
+      '...hhhhhhhhhh...',
+      '...hhhhhhhhhh...',
+      '...dhhhhhhhhd...',
+      '....dddddddd....'],
+    side: [
+      '................',
+      '.....hhhhhhh....',
+      '...hhHHhhhhhh...',
+      '..hhHHhhhhhhhh..',
+      '..hhHhhhhhhhhhh.',
+      '..hhhhhhhhhhhhd.',
+      '..hhhhhhhhd..d..',
+      '..hhhhhhhd......',
+      '..hhhhhhd.......',
+      '..hhhhhd........',
+      '..hhhhhd........',
+      '..hhhhd.........',
+      '..hhhhd.........',
+      '..hhhhd.........',
+      '..hhhhd.........',
+      '..hhhd..........',
+      '..hhhd..........',
+      '..hhd...........',
+      '..dd............']
+  },
+  short: {
+    down: [
+      '................',
+      '....hhhhhhhh....',
+      '...hhHHhhhhhh...',
+      '..hhHHhhhhhhhh..',
+      '..hhHhhhhhhhhh..',
+      '..hhhhhhhhhhhh..',
+      '..hhhhdhhhdhhh..',
+      '..hhd.d...d.dh..',
+      '..hd.........d..',
+      '..d.............'],
+    up: [
+      '................',
+      '....hhhhhhhh....',
+      '...hhHHhhhhhh...',
+      '..hhHHhhhhhhhh..',
+      '..hhHhhhhhhhhh..',
+      '..hhhhhhhhhhhh..',
+      '..hhhhhhhhhhhh..',
+      '..hhhhhhhhhhhh..',
+      '..hhhhhhhhhhhh..',
+      '..hhhhhhhhhhhh..',
+      '...hhhhhhhhhh...',
+      '...dhhhhhhhhd...',
+      '....dddddddd....'],
+    side: [
+      '................',
+      '.....hhhhhhh....',
+      '...hhHHhhhhhh...',
+      '..hhHHhhhhhhhh..',
+      '..hhHhhhhhhhhhh.',
+      '..hhhhhhhhhhhhd.',
+      '..hhhhhhhhhd.d..',
+      '..hhhhhhhd......',
+      '..hhhhhhd.......',
+      '..hhhhhd........',
+      '...hhhd.........',
+      '...hhd..........',
+      '....d...........']
   }
-  if (pal.hat){ P(0, -1 + oy, 12, 2, pal.hat); P(3, -4 + oy, 6, 3, pal.hat); P(5, -7 + oy, 3, 3, pal.hat); P(3, -2 + oy, 6, 1, '#ff8a1f'); }
+};
+HAIR.straight = {
+  down: [
+    '....hhhhhhhh....',
+    '..hhhhhhhhhhhh..',
+    '.hhkkHhhhhHkkhh.',
+    'hhkHHhhhdhhhHHhh',
+    'hhHhhhhhdhhhhhHh',
+    'hhhhhhhd.dhhhhhh',
+    'hhhhhhd..dhhhhhh',
+    'hhhhdhd...dhdhhh',
+    'hhh..d.......hhh',
+    'hHd..........dHh',
+    'hhhd........dhhh',
+    'hhdh........hdhh',
+    'hHdhd......dhdHh',
+    'hhdhd......dhdhh',
+    'hhhdh......hdhhh',
+    'hHdhd......dhdHh',
+    'hhdh........hdhh',
+    'hhd..........dhh',
+    'hHd..........dHh',
+    'hhd..........dhh',
+    'hdh..........hdh',
+    'hhd..........dhh',
+    '.d............d.'],
+  up: [
+    '.....hhhhhh.....',
+    '...hhhhhhhhhh...',
+    '..hhkkHhhHkkhh..',
+    '.hhHHhhhhhhHHhh.',
+    '.hhhhhhhhhhhhhh.',
+    '.hhhhdhhhhdhhhh.',
+    '.hhhhdhhhhdhhhh.',
+    '.hhhdhhhhhhdhhh.',
+    '.hhhdhhhdhhdhhh.',
+    '.hhdhhhhdhhhdhh.',
+    '.hhdhhhhdhhhdhh.',
+    '.hhdhhhdhhhhdhh.',
+    '.hHdhhhdhhhhdHh.',
+    '.hhdhhhdhhhdhhh.',
+    '..hdhhhdhhhdhh..',
+    '...dhhhdhhhdh...',
+    '...hdhhdhhdhh...',
+    '...hdhhdhhdhh...',
+    '...Hdhhhdhhdh...',
+    '...hdhhhdhhdh...',
+    '...hhdhhhdhhh...',
+    '..hhd.hhd.dhh...',
+    '..d...d....d....'],
+  side: [
+    '....hhhhhhh.....',
+    '..hhhhhhhhhhh...',
+    '.hhhkkHhhhhhhh..',
+    'hhhHHhhhhhhHkhh.',
+    'hhhhhhhhhhhhhhh.',
+    'hhhhhhhhhdhhhhhh',
+    'hhhhhhhhhhdhhdh.',
+    'hhhhhhhhdhhdhhd.',
+    'hhhhhhhd...d....',
+    'hhhhhhd.........',
+    'hhhhhhd.........',
+    'hhdhhhd.........',
+    'hhdhhd..........',
+    'hhdhhd..........',
+    'hhdhhd..........',
+    'hhdhd...........',
+    'hHdhd...........',
+    'hhdhh...........',
+    'hhdhh...........',
+    'hhdhh...........',
+    '.hhdh...........',
+    'hhd.............',
+    'd...............']
+};
+HAIR.messy = {
+  down: ['....h.h..h.h....', ...HAIR.short.down.slice(1)],
+  up: ['....h.h..h.h....', ...HAIR.short.up.slice(1)],
+  side: ['.....h.h.h......', ...HAIR.short.side.slice(1)]
+};
+// Cortes de cabelo próprios de cada personagem. Letras: k brilho, H luz, h base, d sombra, o contorno, t laço.
+Object.assign(HAIR, {
+  messy: {
+    down: [
+      '...h..hh..h.....',
+      '...hh.hhh.hh.h..',
+      '..hkHhhHhhhhhh..',
+      '.hhkHhhhHhhhhhh.',
+      '.hHHhhhhhhhhhdh.',
+      '.hHhhhhhdhhhhdh.',
+      '..hhhdhhhhdhhhd.',
+      '..hd.dhhhd..dhh.',
+      '..d..........dd.'],
+    up: [
+      '...h..hh..h.....',
+      '...hh.hhh.hh.h..',
+      '..hkHhhHhhhhhh..',
+      '.hhkHhhhhhhhhhh.',
+      '.hHhhhhdhhhhhdh.',
+      '.hhhhhhdhhhhhdh.',
+      '.hhhhdhhhhhdhhh.',
+      '.hhhhdhhhhhdhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '..hhhhhhhhhhhd..',
+      '..dhhhhhhhhhhd..',
+      '...dhhhhhhhhd...',
+      '....dddddddd....'],
+    side: [
+      '....h..hh.h.....',
+      '....hh.hhhhh....',
+      '..hkHHhhhhhhh...',
+      '.hhkHhhhhhhhhh..',
+      '.hHhhhhhhhhhhhh.',
+      '.hhhhhhhhhdhhhd.',
+      '.hhhhhhhhd.dhd..',
+      '.hhhhhhhd.......',
+      '.hhhhhhd........',
+      '..hhhhd.........',
+      '..hhhd..........',
+      '..dhd...........',
+      '...d............']
+  },
+  quiff: {
+    down: [
+      '....hhhhhhh.....',
+      '...hkkHhhhhh....',
+      '..hkHHhhhhhhh...',
+      '..hHhhhhhhhhhh..',
+      '..dhhhhhhhhhhd..',
+      '...dhhhhhhhhd...',
+      '...dddddddddd...',
+      '...dd......dd...',
+      '....d......d....'],
+    up: [
+      '....hhhhhhh.....',
+      '...hkkHhhhhh....',
+      '..hkHHhhhhhhh...',
+      '..hHhhhhhhhhhh..',
+      '..dhhhhhhhhhhd..',
+      '..dddddddddddd..',
+      '..dddddddddddd..',
+      '..dddddddddddd..',
+      '..dddddddddddd..',
+      '...dddddddddd...',
+      '....dddddddd....'],
+    side: [
+      '.....hhhhhhh....',
+      '....hkkHhhhhh...',
+      '...hkHHhhhhhhh..',
+      '..hhHhhhhhhhhhh.',
+      '..dhhhhhhhhhhd..',
+      '..dddddhhd......',
+      '..ddddd.........',
+      '..dddd..........',
+      '..ddd...........',
+      '...dd...........']
+  },
+  buzz: {
+    down: [
+      '................',
+      '....dddddddd....',
+      '...dhHhhhhhhd...',
+      '...dhHhhhhhhd...',
+      '...dhhhhhhhhd...',
+      '...dhhhhhhhhd...',
+      '....dddddddd....',
+      '....d......d....'],
+    up: [
+      '................',
+      '....dddddddd....',
+      '...dhHhhhhhhd...',
+      '..dhHhhhhhhhhd..',
+      '..dhhhhhhhhhhd..',
+      '..dhhhhhhhhhhd..',
+      '..dhhhhhhhhhhd..',
+      '..dhhhhhhhhhhd..',
+      '..dhhhhhhhhhhd..',
+      '..dhhhhhhhhhhd..',
+      '...dhhhhhhhhd...',
+      '....dddddddd....'],
+    side: [
+      '................',
+      '.....ddddddd....',
+      '....dhHhhhhhd...',
+      '...dhHhhhhhhhd..',
+      '...dhhhhhhhhd...',
+      '...dhhhhd.......',
+      '...dhhhd........',
+      '...dhhd.........',
+      '...dhd..........',
+      '....d...........']
+  },
+  bald: {
+    down: [
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '...h........h...',
+      '...hh......hh...',
+      '...hH......Hh...',
+      '...hd......dh...',
+      '....d......d....'],
+    up: [
+      '................',
+      '................',
+      '................',
+      '................',
+      '................',
+      '...hhhhhhhhhh...',
+      '...hHhhhhhhhh...',
+      '...hhhhhhhhhh...',
+      '...hhhhhhhhhh...',
+      '...dhhhhhhhhd...',
+      '....dhhhhhhd....',
+      '.....dddddd.....'],
+    side: [
+      '................', '................', '................', '................', '................',
+      '...h............',
+      '...hhhh.........',
+      '...hHhhh........',
+      '...hhhhd........',
+      '...hhhd.........',
+      '...hhd..........',
+      '....d...........']
+  },
+  afro: {
+    down: [
+      '...hhhhhhhhhh...',
+      '.hhhkHhhhhhhhhh.',
+      'hhhkHhhdhhhdhhhh',
+      'hhHhhdhhHhhdhhdh',
+      'hhhhhhhhdhhhhhhh',
+      'hhdhHhhhhhhHdhhh',
+      'hhhh.hh.hh.hhhhh',
+      '.hhd........dhh.',
+      '.hd..........dh.',
+      '..d..........d..'],
+    up: [
+      '...hhhhhhhhhh...',
+      '.hhhkHhhhhhhhhh.',
+      'hhhkHhhdhhhdhhhh',
+      'hhHhhdhhHhhdhhdh',
+      'hhhhhhhhdhhhhhhh',
+      'hhdhHhhhhhhHdhhh',
+      'hhhhhhdhhhdhhhhh',
+      'hhHhhhhhhhhhhHhh',
+      'hhhhdhhhHhhdhhhh',
+      'hhhhhhhhhhhhhhhh',
+      '.hhhhHhhhhhhhhh.',
+      '.hhdhhhhdhhhdhh.',
+      '..dhhhhhhhhhhd..',
+      '....dddddddd....'],
+    side: [
+      '...hhhhhhhhh....',
+      '.hhhkHhhhhhhhh..',
+      'hhhkHhhdhhhhhhh.',
+      'hhHhhdhhHhdhhhhh',
+      'hhhhhhhhdhhhhhhh',
+      'hhdhHhhhhhhhhdh.',
+      'hhhhhhhhhd.dh...',
+      'hhHhhhhd........',
+      '.hhhhhd.........',
+      '.hhdhd..........',
+      '..hhd...........',
+      '...d............']
+  },
+  ponytail: {
+    down: [
+      '.........hhh....',
+      '....hhhhhhkHh...',
+      '...hkHhhhhhhhh..',
+      '..hkHhhhhhhhhh..',
+      '..hHhhhhhhhhhh..',
+      '..hhhhhhhdhhhh..',
+      '..hhhhhhhhd.dh..',
+      '..hdhhhd.....dh.',
+      '..d..........d..'],
+    up: [
+      '.....hhhhhh.....',
+      '....hkkHhhhh....',
+      '...hkHHhhhhhh...',
+      '..hhHhhhhhhhhh..',
+      '..hhhhhhhhhhhh..',
+      '..hhhhhhhhhhhh..',
+      '..hhhhhtttdhhh..',
+      '..hhhhhhkhhhhh..',
+      '..hhhhhhHhhhhh..',
+      '...dhhhhHhhhd...',
+      '....dhhhhhhd....',
+      '......hhhh......',
+      '......hHhh......',
+      '......hhhd......',
+      '......hHhd......',
+      '.......hhd......',
+      '.......hd.......',
+      '.......d........'],
+    side: [
+      '................',
+      '....hhhhhhh.....',
+      '...hkHHhhhhhh...',
+      '..hkHhhhhhhhhh..',
+      '.thHhhhhhhhhhhh.',
+      'hhthhhhhhhhhhd..',
+      'hhhhhhhhhd.d....',
+      'hHhhhhhd........',
+      'hhd.hhd.........',
+      'hHd.hd..........',
+      'hhd.............',
+      'hd..............',
+      'd...............']
+  },
+  pigtails: {
+    down: [
+      '................',
+      '....hhhhhhhh....',
+      '...hkHHhdhhhh...',
+      '..hkHhhhdhhhhh..',
+      '..hHhhhhdhhhhh..',
+      '..hhhhhhdhhhhh..',
+      '..hhhhhd.dhhhh..',
+      '..hhhhd...dhhh..',
+      '.thd........dht.',
+      'hhh..........hhh',
+      'hHh..........hHh',
+      'hhh..........hhh',
+      'hHd..........dHh',
+      'hhd..........dhh',
+      '.hd..........dh.',
+      '.d............d.'],
+    up: [
+      '................',
+      '....hhhhhhhh....',
+      '...hkHHhdhhhh...',
+      '..hkHhhhdhhhhh..',
+      '..hHhhhhdhhhhh..',
+      '..hhhhhhdhhhhh..',
+      '..hhhhhhdhhhhh..',
+      '..hhhhhhdhhhhh..',
+      '.thhhhhhdhhhhht.',
+      'hhhdhhhhhhhhdhhh',
+      'hHh.dhhhhhhd.hHh',
+      'hhh..dddddd..hhh',
+      'hHd..........dHh',
+      'hhd..........dhh',
+      '.hd..........dh.',
+      '.d............d.'],
+    side: [
+      '................',
+      '.....hhhhhhh....',
+      '...hkHHhhhhhh...',
+      '..hkHhhhhhhhhh..',
+      '..hHhhhhhhhhhhh.',
+      '..hhhhhhhhhhhhd.',
+      '..hhhhhhhhd.dd..',
+      '..hhhhhhd.......',
+      '..hhhthd........',
+      '...hhhd.........',
+      '...hHhd.........',
+      '...hhhd.........',
+      '...hHd..........',
+      '...hhd..........',
+      '....d...........']
+  },
+  bob: {
+    down: [
+      '................',
+      '....hhhhhhhh....',
+      '...hkkHhhhhhh...',
+      '..hkHHhhhhhhhh..',
+      '.hhHhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhdddddddddhh.',
+      '.hhh........hhh.',
+      '.hhh........hhh.',
+      '.hHh........hHh.',
+      '.hhh........hhh.',
+      '.hhhd......dhhh.',
+      '..ddd......ddd..'],
+    up: [
+      '................',
+      '....hhhhhhhh....',
+      '...hkkHhhhhhh...',
+      '..hkHHhhhhhhhh..',
+      '.hhHhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hHhhhhhhhhhhHh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '..dddddddddddd..'],
+    side: [
+      '................',
+      '.....hhhhhhh....',
+      '...hkkHhhhhhh...',
+      '..hkHHhhhhhhhh..',
+      '.hhHhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhhhhhhh.',
+      '.hhhhhhhhdddddd.',
+      '.hhhhhhh........',
+      '.hhhhhhh........',
+      '.hHhhhhh........',
+      '.hhhhhhh........',
+      '.hhhhhhd........',
+      '..ddddd.........']
+  }
+});
+// cortes redesenhados para a cabeça redonda (seguem a curva da cabeça)
+Object.assign(HAIR, {
+ 'messy': {
+  'down': [
+   '..h..hh..hh..h..',
+   '..hhkhhhhhhhhh..',
+   '.hhkHhhhdhhhhhh.',
+   '.hhHhhhdhhhhdhh.',
+   '.hhhhhdhhhhdhhh.',
+   '.hhhhdhhhdhhhhh.',
+   '.hhdhhd.dhhd.dh.',
+   '.hd..........dh.',
+   '..d..........d..'
+  ],
+  'up': [
+   '..h..hh..hh..h..',
+   '..hhkhhhhhhhhh..',
+   '.hhkHhhhhhhhhhh.',
+   '.hhHhhhdhhhhdhh.',
+   '.hhhhhdhhhhdhhh.',
+   '.hhhhdhhhdhhhhh.',
+   '.hhhdhhhdhhhdhh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhhdhhhhdhhhh.',
+   '..hhhhhhhhhhhh..',
+   '..dhhhhhhhhhhd..',
+   '...dhhhhhhhhd...',
+   '....dddddddd....'
+  ],
+  'side': [
+   '...h..hh.hh.....',
+   '..hhkhhhhhhh....',
+   '.hhkHhhhhhhhh...',
+   '.hhHhhhhhhhhhh..',
+   '.hhhhhhhhdhhhhh.',
+   '.hhhhhhhdhhhdhh.',
+   '.hhhhhhdhhd.d.h.',
+   '.hhhhhhd........',
+   '.hhhhhd.........',
+   '..hhhhd.........',
+   '..hhhd..........',
+   '...hd...........'
+  ]
+ },
+ 'quiff': {
+  'down': [
+   '.....hhhhh......',
+   '....hkkHhhh.....',
+   '...hkHHhhhhh....',
+   '..dhHhhhhhhhhd..',
+   '..dhhhhhhhhhhd..',
+   '..ddhhhhhhhhdd..',
+   '..dddhhhhhhddd..',
+   '..dd........dd..',
+   '..d..........d..'
+  ],
+  'up': [
+   '.....hhhhh......',
+   '....hkkHhhh.....',
+   '...hhHhhhhhh....',
+   '..dhhhhhhhhhhd..',
+   '..dddddddddddd..',
+   '..dddddddddddd..',
+   '..dddddddddddd..',
+   '..dddddddddddd..',
+   '..dddddddddddd..',
+   '..dddddddddddd..',
+   '..dddddddddddd..',
+   '...dddddddddd...',
+   '....dddddddd....'
+  ],
+  'side': [
+   '......hhhhh.....',
+   '.....hkkHhhh....',
+   '....hkHHhhhhh...',
+   '..dhhHhhhhhhhh..',
+   '.ddhhhhhhhhhhhd.',
+   '.dddddhhhhhd....',
+   '.dddddd.........',
+   '.ddddd..........',
+   '..dddd..........',
+   '..ddd...........',
+   '...dd...........'
+  ]
+ },
+ 'buzz': {
+  'down': [
+   '................',
+   '....dddddddd....',
+   '...dhhhhhhhhd...',
+   '..dhHhhhhhhhhd..',
+   '..dhhhhhhhhhhd..',
+   '..dhhhhhhhhhhd..',
+   '..ddhhhhhhhhdd..',
+   '..dd........dd..'
+  ],
+  'up': [
+   '................',
+   '....dddddddd....',
+   '...dhhhhhhhhd...',
+   '..dhhhhhhhhhhd..',
+   '..dhhhhhhhhhhd..',
+   '..dhhhhhhhhhhd..',
+   '..dhhhhhhhhhhd..',
+   '..dhhhhhhhhhhd..',
+   '..dhhhhhhhhhhd..',
+   '..dhhhhhhhhhhd..',
+   '...dhhhhhhhhd...',
+   '....dddddddd....'
+  ],
+  'side': [
+   '................',
+   '.....dddddd.....',
+   '....dhhhhhhd....',
+   '...dhHhhhhhhd...',
+   '...dhhhhhhhhhd..',
+   '...dhhhhhhhhd...',
+   '...dhhhhhd......',
+   '...dhhhd........',
+   '...dhhd.........',
+   '...dhd..........',
+   '....d...........'
+  ]
+ },
+ 'bald': {
+  'down': [
+   '................',
+   '................',
+   '................',
+   '................',
+   '................',
+   '................',
+   '..hh........hh..',
+   '..hH........Hh..',
+   '..hh........hh..',
+   '..dh........hd..',
+   '...d........d...'
+  ],
+  'up': [
+   '................',
+   '................',
+   '................',
+   '................',
+   '................',
+   '................',
+   '..hhhhhhhhhhhh..',
+   '..hHhhhhhhhhHh..',
+   '..hhhhhhhhhhhh..',
+   '..hhhhhhhhhhhh..',
+   '...dhhhhhhhhd...',
+   '....dddddddd....'
+  ],
+  'side': [
+   '................',
+   '................',
+   '................',
+   '................',
+   '................',
+   '................',
+   '...hhh..........',
+   '...hHhh.........',
+   '...hhhh.........',
+   '...dhhd.........',
+   '....dd..........'
+  ]
+ },
+ 'afro': {
+  'down': [
+   '...hhhhhhhhhh...',
+   '..hhkHhhhdhhhh..',
+   '.hhkHhhdhhhhdhh.',
+   '.hhHhdhhhhdhhhh.',
+   '.hhhhhhhdhhhhdh.',
+   '.hdhhhdhhhhdhhh.',
+   '.hhhdhhhhdhhhhh.',
+   '.hhh........hhh.',
+   '.hhd........dhh.',
+   '..d..........d..'
+  ],
+  'up': [
+   '...hhhhhhhhhh...',
+   '..hhkHhhhdhhhh..',
+   '.hhkHhhdhhhhdhh.',
+   '.hhHhdhhhhdhhhh.',
+   '.hhhhhhhdhhhhdh.',
+   '.hdhhhdhhhhdhhh.',
+   '.hhhdhhhhdhhhhh.',
+   '.hhhhdhhhhdhhhh.',
+   '.hhdhhhhdhhhhdh.',
+   '.hhhhhhhhhhhhhh.',
+   '..hhhdhhhhdhhh..',
+   '...dhhhhhhhhd...',
+   '....dddddddd....'
+  ],
+  'side': [
+   '..hhhhhhhhh.....',
+   '.hhkHhhhhhhhh...',
+   '.hkHhhdhhhdhhh..',
+   '.hHhdhhhhhhhdhh.',
+   '.hhhhhhdhhhhhhh.',
+   '.hdhhhhhhhdhhhh.',
+   '.hhhhdhhhhhhhd..',
+   '.hhhhhhh........',
+   '.hhdhhhd........',
+   '..hhhhd.........',
+   '...ddd..........'
+  ]
+ },
+ 'ponytail': {
+  'down': [
+   '.....hhhhhh.hh..',
+   '...hhhkkHhhhhh..',
+   '..hhkHHhhhhhhh..',
+   '.hhkHhhhhhhhhhh.',
+   '.hhHhhhhhhdhhhh.',
+   '.hhhhhhhhdhhhhh.',
+   '.hhhhhhhdd.dhhh.',
+   '.hd..........dh.',
+   '..d..........d..'
+  ],
+  'up': [
+   '.....hhhhhh.....',
+   '...hhhkkHhhhh...',
+   '..hhkHHhhhhhhh..',
+   '.hhkHhhhhhhhhhh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhhhhtthhhhhh.',
+   '..hhhhhkHhhhhh..',
+   '...hhhhHhhhhh...',
+   '....dhhHhhhd....',
+   '......hHhh......',
+   '......hhhd......',
+   '......hHhd......',
+   '......hhhd......',
+   '.......hhd......',
+   '.......hd.......',
+   '.......d........'
+  ],
+  'side': [
+   '.....hhhhhh.....',
+   '...hhhkkHhhh....',
+   '..hhkHHhhhhhh...',
+   '..hkHhhhhhhhhh..',
+   '.thHhhhhhhhhhhh.',
+   '.hthhhhhhhhhdhh.',
+   '.hhhhhhhhhd.dh..',
+   '.hhhhhhd........',
+   '.hHdhhd.........',
+   '.hhdhd..........',
+   '.hHd............',
+   '.hhd............',
+   '.hd.............',
+   '.d..............'
+  ]
+ },
+ 'pigtails': {
+  'down': [
+   '.....hhhhhh.....',
+   '...hhhhkdhhhh...',
+   '..hhkHhhdhhkhh..',
+   '.hhkHhhhdhhhHhh.',
+   '.hhHhhhhdhhhhhh.',
+   '.hhhhhhd.dhhhhh.',
+   '.hhhhhd...dhhhh.',
+   '.hhd........dhh.',
+   '.thd........dht.',
+   '.hHh........hHh.',
+   '.hhh........hhh.',
+   '.hHd........dHh.',
+   '.hhd........dhh.',
+   '..hd........dh..',
+   '..d..........d..'
+  ],
+  'up': [
+   '.....hhhhhh.....',
+   '...hhhhkdhhhh...',
+   '..hhkHhhdhhkhh..',
+   '.hhkHhhhdhhhHhh.',
+   '.hhHhhhhdhhhhhh.',
+   '.hhhhhhhdhhhhhh.',
+   '.hhhhhhhdhhhhhh.',
+   '.hhhhhhhdhhhhhh.',
+   '.thhhhhhdhhhhht.',
+   '.hHhdhhhhhhdhHh.',
+   '.hhh.dhhhhd.hhh.',
+   '.hHd..dddd..dHh.',
+   '.hhd........dhh.',
+   '..hd........dh..',
+   '..d..........d..'
+  ],
+  'side': [
+   '......hhhhh.....',
+   '....hhhkhhhh....',
+   '...hkHHhhhhhh...',
+   '..hkHhhhhhhhhh..',
+   '..hHhhhhhhhhhhh.',
+   '..hhhhhhhhdhhhh.',
+   '..hhhhhhhd.dhd..',
+   '..hhhhhd........',
+   '..hhthd.........',
+   '..hhhd..........',
+   '..hHhd..........',
+   '..hhhd..........',
+   '..hHd...........',
+   '..hhd...........',
+   '...d............'
+  ]
+ },
+ 'bob': {
+  'down': [
+   '.....hhhhhh.....',
+   '...hhkkHhhhhh...',
+   '..hkHHhhhhhhhh..',
+   '..hHhhhhhhhhhh..',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hhddddddddddhh.',
+   '.hhh........hhh.',
+   '.hHh........hHh.',
+   '.hhh........hhh.',
+   '..hh........hh..',
+   '..hhd......dhh..',
+   '...dd......dd...'
+  ],
+  'up': [
+   '.....hhhhhh.....',
+   '...hhkkHhhhhh...',
+   '..hkHHhhhhhhhh..',
+   '..hHhhhhhhhhhh..',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hHhhhhhhhhhhHh.',
+   '.hhhhhhhhhhhhhh.',
+   '..hhhhhhhhhhhh..',
+   '..hhhhhhhhhhhh..',
+   '...dddddddddd...'
+  ],
+  'side': [
+   '......hhhhh.....',
+   '....hkkHhhhh....',
+   '...hkHHhhhhhh...',
+   '..hHhhhhhhhhhh..',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhhhhhhddddd..',
+   '.hhhhhhh........',
+   '.hHhhhhh........',
+   '.hhhhhhh........',
+   '.hhhhhhh........',
+   '.hhhhhhd........',
+   '..ddddd.........'
+  ]
+ },
+ 'wavy': {
+  'down': [
+   '.....hhhhhh.....',
+   '...hhhkkHhhhh...',
+   '..hhkHhhhhhhhh..',
+   '.hhkHhhhhhhhHhh.',
+   '.hhHhhhhhhhhhhh.',
+   '.hhhhhhhdhhhhhh.',
+   '.hhhhhhd.dhhhhh.',
+   '.hhh........hhh.',
+   '.hHh........hHh.',
+   '.hhd........dhh.',
+   '.hhh........hhh.',
+   '.hhh........hhh.',
+   '.hHd........dHh.',
+   '.hhh........hhh.',
+   '.hhd........dhh.',
+   '..hh........hh..',
+   '..d..........d..'
+  ],
+  'up': [
+   '.....hhhhhh.....',
+   '...hhhkkHhhhh...',
+   '..hhkHhhhhhhhh..',
+   '.hhkHhhhhhhhHhh.',
+   '.hhHhhdhhhdhhhh.',
+   '.hhhhdhhhdhhhhh.',
+   '.hhhdhhhdhhhdhh.',
+   '.hhhhhdhhhhhhhh.',
+   '.hHhhhhhhhdhhHh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhdhhhhhhhdhh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hHhhhhhdhhhhHh.',
+   '.hhhhhhhhhhhhhh.',
+   '..hhhdhhhhhdhh..',
+   '..hhhhhhhhhhhh..',
+   '...d..d..d..d...'
+  ],
+  'side': [
+   '......hhhhh.....',
+   '....hhkkHhhh....',
+   '...hkHhhhhhhh...',
+   '..hkHhhhhhhhhh..',
+   '.hhHhhdhhhhhhhh.',
+   '.hhhhdhhhhdhhhh.',
+   '.hhhdhhhhhhd.d..',
+   '.hhdhhhd........',
+   '.hHhhhd.........',
+   '.hhdhhd.........',
+   '.hdhhhd.........',
+   '.hhdhhd.........',
+   '.hHhhd..........',
+   '.hdhhd..........',
+   '.hhdhd..........',
+   '..hhd...........',
+   '..d.............'
+  ]
+ },
+ 'straight': {
+  'down': [
+   '.....hhhhhh.....',
+   '...hhhkkhhhhh...',
+   '..hhkHHhhhHkhh..',
+   '.hhkHhhhdhhhHhh.',
+   '.hhHhhhhdhhhhHh.',
+   '.hhhhhhd.dhhhhh.',
+   '.hhhhhd...dhhhh.',
+   '.hhhd......dhhh.',
+   '.hhh........hhh.',
+   '.hHh........hHh.',
+   '.hhd........dhh.',
+   '.hdh........hdh.',
+   '.hhd........dhh.',
+   '.hHhd......dhHh.',
+   '.hhdhd....dhdhh.',
+   '.hHdh......hdHh.',
+   '.hd..........dh.',
+   '.hH..........Hh.',
+   '.hd..........dh.',
+   '.hh..........hh.',
+   '.dh..........hd.',
+   '..d..........d..'
+  ],
+  'up': [
+   '.....hhhhhh.....',
+   '...hhhkkhhhhh...',
+   '..hhkHHhhhHkhh..',
+   '.hhkHhhhhhhhHhh.',
+   '.hhHhhhhhhhhhHh.',
+   '.hhhhdhhhhdhhhh.',
+   '.hhhhdhhhhdhhhh.',
+   '.hhhdhhhhhhdhhh.',
+   '.hhhdhhhdhhdhhh.',
+   '.hhdhhhhdhhhdhh.',
+   '.hhdhhhhdhhhdhh.',
+   '.hhdhhhdhhhhdhh.',
+   '.hHdhhhdhhhhdHh.',
+   '.hhdhhhdhhhdhhh.',
+   '..hhhdhhhhdhhh..',
+   '..hhdhhhhhhdhh..',
+   '..hhdhhhhhhdhh..',
+   '..hHdhhhhhhdHh..',
+   '..hhdhhhhhhdhh..',
+   '..hhdhhhhhhdhh..',
+   '..hdhhdhhdhhdh..',
+   '...d..d..d..d...'
+  ],
+  'side': [
+   '......hhhhh.....',
+   '....hhhkkhhh....',
+   '...hkHHhhhhhh...',
+   '..hkHhhhhhhhhh..',
+   '.hhHhhhhhhhhhhh.',
+   '.hhhhhhhhhdhhhh.',
+   '.hhhhhhhhhhdhhd.',
+   '.hhhhhhhd...d...',
+   '.hhhhhhd........',
+   '.hhhhhhd........',
+   '.hhdhhd.........',
+   '.hhdhhd.........',
+   '.hhdhhd.........',
+   '.hhdhd..........',
+   '.hhdhd..........',
+   '.hHdhd..........',
+   '.hhdhh..........',
+   '.hhdhh..........',
+   '.hhdhh..........',
+   '.hhdhh..........',
+   '..hhdh..........',
+   '..hd............'
+  ]
+ },
+ 'long': {
+  'down': [
+   '.....hhhhhh.....',
+   '...hhhkkhhhhh...',
+   '..hhkHHhhhHkhh..',
+   '.hhkHhhhdhhhHhh.',
+   '.hhHhhhhdhhhhHh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhhhhhhhhhhhh.',
+   '.hhhd......dhhh.',
+   '.hhh........hhh.',
+   '.hHh........hHh.',
+   '.hhd........dhh.',
+   '.hdh........hdh.',
+   '.hhd........dhh.',
+   '.hHhd......dhHh.',
+   '.hhdhd....dhdhh.',
+   '.hHdh......hdHh.',
+   '.hd..........dh.',
+   '.hH..........Hh.',
+   '.hd..........dh.',
+   '.hh..........hh.',
+   '.dh..........hd.',
+   '..d..........d..'
+  ],
+  'up': [
+   '.....hhhhhh.....',
+   '...hhhkkhhhhh...',
+   '..hhkHHhhhHkhh..',
+   '.hhkHhhhhhhhHhh.',
+   '.hhHhhhhhhhhhHh.',
+   '.hhhhdhhhhdhhhh.',
+   '.hhhhdhhhhdhhhh.',
+   '.hhhdhhhhhhdhhh.',
+   '.hhhdhhhdhhdhhh.',
+   '.hhdhhhhdhhhdhh.',
+   '.hhdhhhhdhhhdhh.',
+   '.hhdhhhdhhhhdhh.',
+   '.hHdhhhdhhhhdHh.',
+   '.hhdhhhdhhhdhhh.',
+   '..hhhdhhhhdhhh..',
+   '..hhdhhhhhhdhh..',
+   '..hhdhhhhhhdhh..',
+   '..hHdhhhhhhdHh..',
+   '..hhdhhhhhhdhh..',
+   '..hhdhhhhhhdhh..',
+   '..hdhhdhhdhhdh..',
+   '...d..d..d..d...'
+  ],
+  'side': [
+   '......hhhhh.....',
+   '....hhhkkhhh....',
+   '...hkHHhhhhhh...',
+   '..hkHhhhhhhhhh..',
+   '.hhHhhhhhhhhhhh.',
+   '.hhhhhhhhhdhhhh.',
+   '.hhhhhhhhhhdhhd.',
+   '.hhhhhhhd...d...',
+   '.hhhhhhd........',
+   '.hhhhhhd........',
+   '.hhdhhd.........',
+   '.hhdhhd.........',
+   '.hhdhhd.........',
+   '.hhdhd..........',
+   '.hhdhd..........',
+   '.hHdhd..........',
+   '.hhdhh..........',
+   '.hhdhh..........',
+   '.hhdhh..........',
+   '.hhdhh..........',
+   '..hhdh..........',
+   '..hd............'
+  ]
+ }
+});
+// mechas grossas com brilho no meio e franja em arco
+Object.assign(HAIR, {
+ 'straight': {
+  'down': [
+   '.....hhhhhh.....',
+   '...hhhHHHhhhh...',
+   '..hhHkkkHHhhhh..',
+   '.hhHkkHHhdhhhhh.',
+   '.hHHhhhhdhhhhhd.',
+   '.hhhhhhd.dhhhhd.',
+   '.hhhhhd...dhhhd.',
+   '.dhhhd.....dhhd.',
+   '.dHh........hHd.',
+   '.dHh........hHd.',
+   '.dkh........hkd.',
+   '.dHh........hHd.',
+   '.dHh........hHd.',
+   '.dHhd......dhHd.',
+   '.dHhd......dhHd.',
+   '.dkh........hkd.',
+   '.dHd........dHd.',
+   '.dHd........dHd.',
+   '.dHd........dHd.',
+   '..Hd........dH..',
+   '..dd........dd..',
+   '..d..........d..'
+  ],
+  'up': [
+   '.....hhhhhh.....',
+   '...hhhHHHhhhh...',
+   '..hhHkkkHHhhhh..',
+   '.hhHkkHHhhhhhhh.',
+   '.hHHhhhhhhhhhhd.',
+   '.hhhhhhhhhhhhhd.',
+   '.hhhhhhhhhhhhhd.',
+   '.dhhhHhhhhHhhhd.',
+   '.dhhHhhhhhHhhhd.',
+   '.dhhHhhhhhhHhhd.',
+   '.dhhHhhhhhhHhhd.',
+   '.dhhkhhhhhhkhhd.',
+   '.dhhHhhhhhhHhhd.',
+   '..dhHhhhhhhHhd..',
+   '..dhHhhhhhhHhd..',
+   '..dhkhhhhhhkhd..',
+   '..dhHhhhhhhHhd..',
+   '..dhHhhhhhhHhd..',
+   '..dhHhhhhhhHhd..',
+   '..dhhHhhhhHhhd..',
+   '...dhhddddhhd...',
+   '....dd....dd....'
+  ],
+  'side': [
+   '......hhhhh.....',
+   '....hhHHHhhh....',
+   '...hHkkkHhhhh...',
+   '..hHkkHhhhhhhh..',
+   '.hHHhhhhhhhhhhd.',
+   '.hhhhhhhhhhhhhd.',
+   '.hhhhhhhhhhhdhd.',
+   '.dhhhhhhd..dd...',
+   '.dhHhhhd........',
+   '.dhHhhhd........',
+   '.dhHhhd.........',
+   '.dhkhhd.........',
+   '.dhHhhd.hd......',
+   '.dhHhd..Hd......',
+   '.dhHhd..kd......',
+   '.dhkhd..Hd......',
+   '.dhHhd..Hd......',
+   '.dhHhd..dd......',
+   '.dhHhd..........',
+   '..dHhd..........',
+   '..dhd...........',
+   '...d............'
+  ]
+ },
+ 'long': {
+  'down': [
+   '.....hhhhhh.....',
+   '...hhhHHHhhhh...',
+   '..hhHkkkHHhhhh..',
+   '.hhHkkHHhdhhhhh.',
+   '.hHHhhhhdhhhhhd.',
+   '.hhhhhhhhhhhhhd.',
+   '.hhhhhhhhhhhhhd.',
+   '.dhhhhhhhhhhhhd.',
+   '.dHh........hHd.',
+   '.dHh........hHd.',
+   '.dkh........hkd.',
+   '.dHh........hHd.',
+   '.dHh........hHd.',
+   '.dHhd......dhHd.',
+   '.dHhd......dhHd.',
+   '.dkh........hkd.',
+   '.dHd........dHd.',
+   '.dHd........dHd.',
+   '.dHd........dHd.',
+   '..Hd........dH..',
+   '..dd........dd..',
+   '..d..........d..'
+  ],
+  'up': [
+   '.....hhhhhh.....',
+   '...hhhHHHhhhh...',
+   '..hhHkkkHHhhhh..',
+   '.hhHkkHHhhhhhhh.',
+   '.hHHhhhhhhhhhhd.',
+   '.hhhhhhhhhhhhhd.',
+   '.hhhhhhhhhhhhhd.',
+   '.dhhhHhhhhHhhhd.',
+   '.dhhHhhhhhHhhhd.',
+   '.dhhHhhhhhhHhhd.',
+   '.dhhHhhhhhhHhhd.',
+   '.dhhkhhhhhhkhhd.',
+   '.dhhHhhhhhhHhhd.',
+   '..dhHhhhhhhHhd..',
+   '..dhHhhhhhhHhd..',
+   '..dhkhhhhhhkhd..',
+   '..dhHhhhhhhHhd..',
+   '..dhHhhhhhhHhd..',
+   '..dhHhhhhhhHhd..',
+   '..dhhHhhhhHhhd..',
+   '...dhhddddhhd...',
+   '....dd....dd....'
+  ],
+  'side': [
+   '......hhhhh.....',
+   '....hhHHHhhh....',
+   '...hHkkkHhhhh...',
+   '..hHkkHhhhhhhh..',
+   '.hHHhhhhhhhhhhd.',
+   '.hhhhhhhhhhhhhd.',
+   '.hhhhhhhhhhhdhd.',
+   '.dhhhhhhd..dd...',
+   '.dhHhhhd........',
+   '.dhHhhhd........',
+   '.dhHhhd.........',
+   '.dhkhhd.........',
+   '.dhHhhd.hd......',
+   '.dhHhd..Hd......',
+   '.dhHhd..kd......',
+   '.dhkhd..Hd......',
+   '.dhHhd..Hd......',
+   '.dhHhd..dd......',
+   '.dhHhd..........',
+   '..dHhd..........',
+   '..dhd...........',
+   '...d............'
+  ]
+ },
+ 'pigtails': {
+  'down': [
+   '.....hhhhhh.....',
+   '...hhhHkdhhhh...',
+   '..hhHkkhdhHhhh..',
+   '.hhHkHhhdhhkHhh.',
+   '.hHHhhhhdhhhhhd.',
+   '.hhhhhhd.dhhhhd.',
+   '.hhhhhd...dhhhd.',
+   '.dhhd......dhhd.',
+   '.tdd........ddt.',
+   '.dHhd......dhHd.',
+   '.dkHh......hHkd.',
+   '.dHhh......hhHd.',
+   '..dHh......hHd..',
+   '..dkh......hkd..',
+   '..dHd......dHd..',
+   '...dd......dd...'
+  ],
+  'up': [
+   '.....hhhhhh.....',
+   '...hhhHkdhhhh...',
+   '..hhHkkhdhHhhh..',
+   '.hhHkHhhdhhkHhh.',
+   '.hHHhhhhdhhhhhd.',
+   '.hhhhhhhdhhhhhd.',
+   '.hhhhhhhdhhhhhd.',
+   '.dhhhhhhdhhhhhd.',
+   '.tdhhhhhdhhhhdt.',
+   '.dHhddddddddhHd.',
+   '.dkHh......hHkd.',
+   '.dHhh......hhHd.',
+   '..dHh......hHd..',
+   '..dkh......hkd..',
+   '..dHd......dHd..',
+   '...dd......dd...'
+  ],
+  'side': [
+   '......hhhhh.....',
+   '....hhHkhhhh....',
+   '...hHkkhhhhhh...',
+   '..hHkHhhhhhhhh..',
+   '.hHHhhhhhhhhhhd.',
+   '.hhhhhhhhhhhhhd.',
+   '.hhhhhhhhhhdhd..',
+   '.dhhhhhd........',
+   '.dhhtthd........',
+   '..dHhhd.........',
+   '..dkHhd.........',
+   '..dHhhd.........',
+   '..dHhd..........',
+   '..dkhd..........',
+   '..dHd...........',
+   '...d............'
+  ]
+ }
+});
+const GHOST = [
+  '................',
+  '................',
+  '.....wwwwww.....',
+  '....wwwwwwww....',
+  '...wwwwwwwwww...',
+  '..wwwwwwwwwwww..',
+  '..wwwwwwwwwwww..',
+  '..wwwwwwwwwwww..',
+  '..wwweewweewww..',
+  '..wwweewweewww..',
+  '..wwwwwwwwwwww..',
+  '..wwwwwmmwwwww..',
+  '..wwwwwmmwwwww..',
+  '.wwwwwwwwwwwwww.',
+  '.wwwwwwwwwwwwwW.',
+  '.wwwwwwwwwwwwwW.',
+  'wwwwwwwwwwwwwwWW',
+  'wwwwwwwwwwwwwwWW',
+  'wwwwwwwwwwwwwWWW',
+  'wwwwwwwwwwwwwWWW',
+  'wwww.wwww.wwwWWW',
+  '.ww...ww...wWW..'];
+
+const SPR_OX = 1, SPR_OY = 12, SPR_W = 18, SPR_H = 45;
+const sprCache = new Map();
+// Rampa de 5 tons por material: [contorno, sombra, base, luz, brilho]. A sombra puxa para o
+// roxo/azul e a luz para o amarelo (hue shifting), como na pixel art de fazendinha.
+function hexHsl(hex){
+  const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let h = 0, s2 = 0;
+  if (d){ s2 = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+  return [h, s2, l];
+}
+function hslHex(h, s2, l){
+  s2 = Math.max(0, Math.min(1, s2)); l = Math.max(0, Math.min(1, l));
+  const c = (1 - Math.abs(2 * l - 1)) * s2, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return '#' + [r, g, b].map(v => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('');
+}
+function toward(h, target, amt){ const d = ((target - h + 540) % 360) - 180; return (h + Math.sign(d) * Math.min(Math.abs(d), amt) + 360) % 360; }
+function ramp(hex, dk = 0.72, skin = false){
+  const [h, s2, l] = hexHsl(hex);
+  if (skin) return [
+    hslHex(toward(h, 0, 12), Math.min(0.45, s2 * 0.55), Math.max(0.06, l * 0.3)),
+    hslHex(toward(h, 8, 5), s2 * 0.92, l * dk),
+    hex,
+    hslHex(toward(h, 40, 4), s2, l + (1 - l) * 0.25),
+    hslHex(toward(h, 45, 6), s2 * 0.9, l + (1 - l) * 0.5)
+  ];
+  return [
+    hslHex(toward(h, 265, 20), Math.min(0.5, s2 * 0.6 + 0.08), Math.max(0.06, l * 0.28)),
+    hslHex(toward(h, 255, 14), Math.min(1, s2 + 0.08), l * dk),
+    hex,
+    hslHex(toward(h, 50, 8), s2, l + (1 - l) * 0.2),
+    hslHex(toward(h, 50, 14), s2 - 0.12, l + (1 - l) * 0.58)
+  ];
+}
+function tok(pal, m, t){
+  const rs = pal._ramps || (pal._ramps = { s: ramp(pal.skin, 0.88, true), h: ramp(pal.hair), c: ramp(pal.shirt), p: ramp(pal.pants), f: ramp(pal.shoes || '#6a3e24'), eye: ramp(pal.eye || '#4a6aa0') });
+  const T = pal._tok || (pal._tok = {}), k = m + t;
+  return T[k] || (T[k] = { m, t, r: rs[m] });
+}
+const colorOf = v => typeof v === 'string' ? v : v.r[v.t];
+const outlineOf = v => typeof v === 'string' ? mix(shade(v, -0.7), '#1a0e18', 0.4) : v.r[0];
+function palColors(pal){
+  if (pal._c) return pal._c;
+  return pal._c = {
+    s: tok(pal, 's', 2), S: tok(pal, 's', 1), b: mix(pal.skin, '#ff7a8a', 0.2),
+    e: '#1e1424', x: '#fbf8f4', i: tok(pal, 'eye', 1), j: tok(pal, 'eye', 2), l: tok(pal, 's', 0), y: '#d6d2de', m: pal.lips ? mix(pal.lips, pal.skin, 0.35) : shade(pal.skin, -0.3),
+    h: tok(pal, 'h', 2), H: tok(pal, 'h', 3), d: tok(pal, 'h', 1), k: tok(pal, 'h', 4), o: tok(pal, 'h', 0), t: pal.tie || '#e04060',
+    c: tok(pal, 'c', 2), C: tok(pal, 'c', 1), L: tok(pal, 'c', 3), O: tok(pal, 'c', 0),
+    p: tok(pal, 'p', 2), P: tok(pal, 'p', 1), f: tok(pal, 'f', 2),
+    w: '#f4f0f7', W: '#cfc6dc'
+  };
+}
+// luz vinda do alto à esquerda: borda de cima clareia, borda da direita e de baixo escurece
+function shadePass(g, pal){
+  const at = (x, y) => (g[y] || [])[x];
+  const same = (v, m) => v && typeof v !== 'string' && v.m === m;
+  const out = g.map(r => r.slice());
+  for (let y = 0; y < g.length; y++) for (let x = 0; x < g[0].length; x++){
+    const v = g[y][x]; if (!v || typeof v === 'string' || v.t !== 2 || v.m === 'eye') continue;
+    if (v.m === 's'){ if (same(at(x, y - 1), 'h') || (same(at(x - 1, y), 'h') && same(at(x - 1, y - 1), 'h'))) out[y][x] = tok(pal, 's', 1); continue; }
+    const lx = x - SPR_OX, m = v.m;
+    const R = !same(at(x + 1, y), m), D = !same(at(x, y + 1), m), U = !same(at(x, y - 1), m), Lf = !same(at(x - 1, y), m);
+    let t = 2;
+    if (m === 'h'){ if (U && lx < 9) t = 4; else if ((U || Lf) && lx < 8) t = 3; else if (R && lx > 8) t = 1; else if (D) t = 1; }
+    else if (m === 'c'){ if (U && lx < 10) t = 3; else if (R || D) t = 1; }
+    else { if (R || D) t = 1; else if (Lf && lx < 7) t = 3; }
+    if (t !== 2) out[y][x] = tok(pal, m, t);
+  }
+  return out;
+}
+function mix(a, b, t){
+  const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16);
+  const c = [16, 8, 0].map(s => Math.round(((A >> s) & 255) * (1 - t) + ((B >> s) & 255) * t));
+  return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function legsRows(view, frame, sit){
+  // linhas 23..30 (quadril, pernas finas e sapatos)
+  if (sit) return view === 'side'
+    ? ['....pppppppp....', '....PPPPPPPPp...', '..........ff....']
+    : ['....pppppppp....', '...PppppppppP...', '...ff......ff...'];
+  if (view === 'side'){
+    if (frame === 0) return ['....ppppppp.....', '....ppp.ppp.....', '...ppp...ppp....', '...pp.....pp....', '..pp.......pp...', '..PP.......PP...', '.fff.......fff..', '.ff.........fff.'];
+    if (frame === 1) return ['....ppppppp.....', '.....ppppp......', '.....ppppp......', '.....pppPp......', '.....pppPp......', '....ff.PPP......', '...fff.ffff.....', '.......fffff....'];
+    return ['....ppppppp.....', '.....pppPp......', '.....pppPp......', '.....pppPp......', '.....pppPp......', '.....PPPPP......', '.....ffffff.....', '.....fffffff....'];
+  }
+  if (frame === 0) return ['.....pppppp.....', '.....pppppp.....', '.....pp..pp.....', '.....PP..pp.....', '.....ff..pp.....', '....fff..PP.....', '.........ff.....', '.........fff....'];
+  if (frame === 1) return ['.....pppppp.....', '.....pppppp.....', '.....pp..pp.....', '.....pp..PP.....', '.....pp..ff.....', '.....PP..fff....', '.....ff.........', '....fff.........'];
+  return ['.....pppppp.....', '.....pppppp.....', '.....pp..pp.....', '.....pp..pp.....', '.....pp..pp.....', '.....PP..PP.....', '.....ff..ff.....', '....fff..fff....'];
+}
+function buildSprite(pal, dir, frame, sit){
+  const view = dir === 'left' || dir === 'right' ? 'side' : dir;
+  const col = palColors(pal);
+  const g = Array.from({ length: SPR_H }, () => Array(SPR_W).fill(null));
+  const put = (x, y, c) => { const gx = x + SPR_OX, gy = y + SPR_OY; if (gx >= 0 && gy >= 0 && gx < SPR_W && gy < SPR_H && c) g[gy][gx] = c; };
+  const paint = (rows, y0, map) => rows.forEach((row, r) => { for (let i = 0; i < row.length; i++){ const ch = row[i]; if (ch !== '.') put(i, y0 + r, map ? map(ch) : col[ch]); } });
+  if (pal.ghost){ paint(GHOST, 7); return g; }
+  const hs = pal.style || (pal.straight ? 'straight' : pal.wavy ? 'wavy' : pal.long ? 'long' : pal.messy ? 'messy' : 'short');
+  const body = SPR[view].slice();
+  let legs = legsRows(view, frame, sit);
+  if (pal.skirt && !sit){
+    const sk = view === 'side'
+      ? ['.....ppppp......', '....ppppppp.....', '....ppppppp.....', '...PPPPPPPPP....']
+      : ['.....pppppp.....', '....pppppppp....', '....pppppppp....', '...PPPPPPPPPP...'];
+    legs = sk.concat(legs.slice(4).map(r => r.replace(/p/g, 's').replace(/P/g, 'S')));
+  }
+  paint(legs, 23);
+  paint(body, 0);
+  // mãos (balançam no andar)
+  if (view === 'side'){
+    const hx = frame === 0 ? 7 : frame === 1 ? 5 : 6;
+    if (frame >= 0){ put(hx, 22, col.s); put(hx + 1, 22, col.s); }
+    put(hx, 23, col.s); put(hx + 1, 23, col.S);
+  } else {
+    const dl = 0, dr = 0;
+    put(2, 23 + dl, col.s); put(3, 23 + dl, col.S);
+    put(12, 23 + dr, col.S); put(13, 23 + dr, col.s);
+  }
+  if (pal.tee && view === 'down'){ const t = pal.tee, tD = shade(pal.tee, -0.25); put(6, 17, t); put(9, 17, t); put(7, 18, t); put(8, 18, t); put(5, 18, tD); put(10, 18, tD); put(7, 19, t); put(8, 19, tD); put(7, 20, tD); }
+  if (pal.necklace && view === 'down'){ put(6, 14, pal.necklace); put(9, 14, pal.necklace); put(7, 15, pal.necklace); put(8, 15, shade(pal.necklace, -0.25)); }
+  if (pal.necklace && view === 'side'){ put(9, 14, pal.necklace); put(9, 15, shade(pal.necklace, -0.25)); }
+  // roupa de cada personagem (listras, gola, avental, terno, estampa)
+  const isShirt = (x, y) => { const v = g[y + SPR_OY] && g[y + SPR_OY][x + SPR_OX]; return v && typeof v !== 'string' && v.m === 'c'; };
+  const onShirt = (x, y, c) => { if (isShirt(x, y)) put(x, y, c); };
+  const fx0 = view === 'side' ? 5 : 2, fx1 = view === 'side' ? 11 : 13;
+  if (pal.outfit === 'stripes'){
+    const t = pal.trim, tD = shade(pal.trim, -0.25);
+    for (const y of [16, 18, 20]) for (let x = fx0; x <= fx1; x++) onShirt(x, y, x > 9 ? tD : t);
+  }
+  if (pal.outfit === 'apron'){
+    const a = pal.apron, aD = shade(pal.apron, -0.18), aL = shade(pal.apron, 0.25);
+    if (view === 'down'){ put(6, 14, a); put(9, 14, a); for (let y = 15; y <= 22; y++) for (let x = 5; x <= 10; x++) put(x, y, x === 10 || y === 22 ? aD : y === 15 ? aL : a); put(6, 19, aD); put(7, 19, aD); put(8, 19, aD); put(9, 19, aD); if (pal.logo){ put(7, 16, pal.logo); put(8, 16, pal.logo); put(7, 17, shade(pal.logo, -0.2)); put(8, 17, shade(pal.logo, -0.2)); } }
+    if (view === 'side'){ for (let y = 15; y <= 22; y++){ put(10, y, aD); } put(9, 14, a); }
+    if (view === 'up'){ for (let x = 5; x <= 10; x++) put(x, 20, aD); put(7, 21, a); put(8, 21, a); }
+  }
+  if (pal.outfit === 'polo'){
+    const t = pal.trim;
+    if (view === 'down'){ put(5, 14, t); put(6, 14, t); put(9, 14, t); put(10, 14, t); put(6, 15, shade(t, -0.15)); put(9, 15, shade(t, -0.15)); put(7, 16, shade(pal.shirt, -0.45)); put(7, 18, shade(pal.shirt, -0.45)); }
+    if (view === 'side'){ put(9, 14, t); put(10, 14, t); }
+    if (view === 'up') for (let x = 5; x <= 10; x++) put(x, 14, t);
+  }
+  if (pal.outfit === 'collar'){
+    const t = pal.trim;
+    if (view === 'down'){ for (const x of [5, 6, 9, 10]) put(x, 14, t); put(6, 15, t); put(9, 15, t); put(7, 15, shade(t, -0.2)); put(8, 15, shade(t, -0.2)); }
+    if (view === 'side'){ put(9, 14, t); put(10, 14, t); put(10, 15, t); }
+  }
+  if (pal.outfit === 'suit'){
+    const w = '#e8e6ee', tie = '#c0283c', tieD = '#8a1a2a';
+    if (view === 'down'){ for (let y = 14; y <= 17; y++){ put(7, y, w); put(8, y, w); } put(6, 14, w); put(9, 14, w); for (let y = 15; y <= 19; y++) put(y < 18 ? 7 : 7, y, y === 15 ? tie : tie); for (let y = 15; y <= 19; y++) put(8, y, y > 17 ? tieD : tie); put(7, 19, tieD); put(10, 16, '#f2c440'); put(10, 17, '#c89a20'); const lp = shade(pal.shirt, -0.3); put(6, 15, lp); put(6, 16, lp); put(9, 15, lp); put(9, 16, lp); }
+    if (view === 'side'){ put(10, 14, w); put(10, 15, w); put(10, 16, tie); put(10, 17, tie); }
+    if (view === 'up') for (let x = 6; x <= 9; x++) put(x, 14, w);
+  }
+  if (pal.outfit === 'robe' && pal.trim){ for (let x = fx0; x <= fx1; x++) onShirt(x, 21, pal.trim); if (view === 'down') put(7, 21, shade(pal.trim, 0.3)); }
+  if (pal.print && view === 'down'){
+    const P = { heart: ['#..#', '####', '.##.'], controller: ['####', '#..#'], plumbob: ['.##.', '####', '.##.'] }[pal.print];
+    const c = pal.printColor || '#ffffff', cD = shade(c, -0.25);
+    P.forEach((row, r) => { for (let i = 0; i < 4; i++) if (row[i] === '#') onShirt(6 + i, 16 + r, i > 1 ? cD : c); });
+  }
+  // cílios para quem tem batom (personagens femininas)
+  if (pal.lips && view === 'down'){ put(3, 8, col.l); put(12, 8, col.l); }
+  if (pal.lips && view === 'side'){ put(11, 8, col.l); }
+  paint(HAIR[hs][view].map(r => '.' + r.slice(1, 15) + '.'), 0);
+  if (view !== 'up'){
+    const isHair = v => v && typeof v !== 'string' && v.m === 'h';
+    for (let y = 7; y <= 13; y++){
+      const row = body[y];
+      const [x0, x1] = view === 'side' ? [7, 12] : (y === 10 ? [3, 12] : [4, 11]);
+      for (let x = x0; x <= x1; x++){
+        if (row[x] === '.') continue;
+        const gx = x + SPR_OX, gy = y + SPR_OY;
+        if (isHair(g[gy][gx])) g[gy][gx] = col[row[x]];
+      }
+    }
+  }
+  // detalhes que diferenciam cada um
+  const hd = tok(pal, 'h', 1), hm = tok(pal, 'h', 2), hl = tok(pal, 'h', 3);
+  if (pal.beard){
+    if (view === 'down'){ for (let y = 8; y <= 10; y++){ put(3, y, hd); put(12, y, hd); } for (let x = 3; x <= 12; x++) put(x, 11, hm); for (let x = 4; x <= 11; x++) put(x, 12, hm); for (let x = 6; x <= 9; x++) put(x, 13, hd); }
+    if (view === 'side'){ for (let y = 9; y <= 11; y++) put(6, y, hd); for (let x = 6; x <= 12; x++) put(x, 11, hm); for (let x = 6; x <= 11; x++) put(x, 12, hm); }
+  }
+  if (pal.mustache){
+    if (view === 'down'){ for (let x = 5; x <= 10; x++) put(x, 11, x === 5 || x === 10 ? hm : hl); put(5, 12, hm); put(10, 12, hm); }
+    if (view === 'side'){ put(10, 11, hl); put(11, 11, hl); put(12, 11, hm); put(11, 12, hm); }
+  }
+  if (pal.shades){
+    const k1 = '#1a1822', k2 = '#4a4a62';
+    if (view === 'down'){ for (let x = 3; x <= 12; x++) put(x, 8, k1); for (const a of [4, 9]){ for (let x = a; x < a + 3; x++){ put(x, 9, k1); put(x, 10, k1); } } put(7, 9, k1); put(8, 9, k1); put(5, 9, k2); put(10, 9, k2); }
+    if (view === 'side'){ for (let x = 6; x <= 12; x++) put(x, 8, k1); for (let x = 8; x <= 10; x++){ put(x, 9, k1); put(x, 10, k1); } put(9, 9, k2); }
+  }
+  if (pal.band){
+    const by = 3, b1 = pal.band, b2 = shade(pal.band, -0.25);
+    for (let x = 0; x < 16; x++){ const v = g[by + SPR_OY][x + SPR_OX]; if (v && typeof v !== 'string' && v.m === 'h') put(x, by, x > 8 ? b2 : b1); }
+    if (view === 'up') for (let x = 2; x < 14; x++) put(x, by, x > 8 ? b2 : b1);
+  }
+  if (pal.style === 'bald' && view !== 'up'){ put(view === 'side' ? 7 : 5, 3, tok(pal, 's', 3)); put(view === 'side' ? 8 : 6, 3, tok(pal, 's', 3)); put(view === 'side' ? 7 : 5, 4, tok(pal, 's', 3)); }
+  // acessórios
+  const gl = pal.glasses;
+  if (gl && view === 'down'){
+    for (const [a, b] of [[3, 7], [8, 12]]){ for (let x = a; x <= b; x++){ put(x, 7, gl); put(x, 10, gl); } put(a, 8, gl); put(a, 9, gl); put(b, 8, gl); put(b, 9, gl); }
+  }
+  if (gl && view === 'side'){ for (let x = 9; x <= 12; x++){ put(x, 7, gl); put(x, 10, gl); } put(9, 8, gl); put(9, 9, gl); put(12, 8, gl); put(12, 9, gl); put(7, 8, gl); put(8, 8, gl); }
+  if (pal.phones){
+    const k = '#24222a', r = '#d0283c', kh = '#4a4652';
+    if (view === 'side'){
+      for (let x = 4; x <= 10; x++) put(x, 0, k); for (let y = 1; y < 6; y++) put(5, y, k);
+      for (let y = 6; y < 11; y++){ put(4, y, k); put(5, y, k); put(6, y, k); } put(5, 7, r); put(5, 8, r); put(5, 9, r); put(4, 6, kh);
+    } else {
+      for (let x = 4; x <= 11; x++) put(x, 0, k); put(3, 1, k); put(12, 1, k); put(2, 2, k); put(13, 2, k);
+      for (let y = 3; y < 6; y++){ put(1, y, k); put(14, y, k); }
+      for (let y = 6; y < 11; y++){ put(0, y, k); put(1, y, k); put(14, y, k); put(15, y, k); }
+      if (view === 'down') for (let y = 7; y < 10; y++){ put(0, y, r); put(15, y, r); }
+      put(1, 6, kh); put(14, 6, kh);
+    }
+  }
+  if (pal.clip){
+    const cx = view === 'side' ? 6 : view === 'up' ? 4 : 12, cy = 2, y = pal.clip, o = '#d97a00';
+    put(cx, cy - 1, y); put(cx - 1, cy, y); put(cx + 1, cy, y); put(cx, cy + 1, y); put(cx, cy, o);
+  }
+  if (pal.hat){
+    const hc = pal.hat, hl = shade(pal.hat, 0.3), band = '#ff8a1f';
+    const rows = ['........hh......', '.......hhh......', '......hhhh......', '.....hhhhhh.....', '.....hhhhhh.....', '....hhhhhhhh....', '....hhhhhhhh....', '...bbbbbbbbbb...', '...hhhhhhhhhh...', 'hhhhhhhhhhhhhhhh', '.hhhhhhhhhhhhhh.'];
+    paint(rows, -8, ch => ch === 'b' ? band : ch === 'h' ? hc : null);
+    put(6, -3, hl); put(5, -2, hl);
+  }
+  return shadePass(g, pal);
+}
+function outlineGrid(g){
+  const H = g.length, Wd = g[0].length, out = g.map(r => r.slice());
+  for (let y = 0; y < H; y++) for (let x = 0; x < Wd; x++){
+    if (g[y][x]) continue;
+    const n = [[0, -1], [0, 1], [-1, 0], [1, 0]].map(([dx, dy]) => (g[y + dy] || [])[x + dx]).find(Boolean);
+    if (n) out[y][x] = outlineOf(n);
+  }
+  return out;
+}
+function gridCanvas(g, scale = 1){
+  const c = document.createElement('canvas'); c.width = g[0].length * scale; c.height = g.length * scale;
+  const k = c.getContext('2d');
+  g.forEach((row, y) => row.forEach((col, x) => { if (col){ k.fillStyle = colorOf(col); k.fillRect(x * scale, y * scale, scale, scale); } }));
+  return c;
+}
+function spriteFor(pal, dir, frame, sit){
+  const key = dir + frame + (sit ? 's' : '');
+  let m = sprCache.get(pal); if (!m) sprCache.set(pal, m = new Map());
+  let c = m.get(key);
+  if (!c){
+    const g = outlineGrid(buildSprite(pal, dir, frame, sit));
+    c = gridCanvas(dir === 'left' ? g.map(r => r.slice().reverse()) : g);
+    m.set(key, c);
+  }
+  return c;
+}
+function drawPerson(cx, fy, dir, frame, pal, sit){
+  const x = Math.round(cx) - 8, by = Math.round(fy);
+  R(x + 3, by - 2, 10, 1, 'rgba(40,24,14,.2)'); R(x + 2, by - 1, 12, 2, 'rgba(40,24,14,.3)');
+  const bob = pal.ghost ? Math.round(Math.sin(G.t * 3 + cx) * 1.5) - 3 : (frame === 0 || frame === 1) && !sit ? 0 : 0;
+  const top = by - 31 + (sit ? 4 : 0) + bob;
+  ctx.drawImage(spriteFor(pal, dir, pal.ghost ? -1 : frame, sit), x - SPR_OX, top - SPR_OY);
+}
+function scale2x(g){
+  const H = g.length, Wd = g[0].length, o = Array.from({ length: H * 2 }, () => Array(Wd * 2).fill(null));
+  const at = (x, y) => (y < 0 || y >= H || x < 0 || x >= Wd) ? null : g[y][x];
+  for (let y = 0; y < H; y++) for (let x = 0; x < Wd; x++){
+    const P = g[y][x], A = at(x, y - 1), B = at(x + 1, y), C = at(x - 1, y), D = at(x, y + 1);
+    let e0 = P, e1 = P, e2 = P, e3 = P;
+    if (C === A && C !== D && A !== B) e0 = A;
+    if (A === B && A !== C && B !== D) e1 = B;
+    if (D === C && D !== B && C !== A) e2 = C;
+    if (B === D && B !== A && D !== C) e3 = D;
+    o[y * 2][x * 2] = e0; o[y * 2][x * 2 + 1] = e1; o[y * 2 + 1][x * 2] = e2; o[y * 2 + 1][x * 2 + 1] = e3;
+  }
+  return o;
+}
+function drawBust(pal){
+  // retrato 20x20: cabeça e ombros do próprio sprite, no mesmo tamanho de pixel do jogo
+  const top = pal.hat ? -6 : -1;
+  ctx.drawImage(spriteFor(pal, 'down', -1), 0, SPR_OY + top, SPR_W, 20, 1, 0, SPR_W, 20);
 }
 function drawCat(cx, fy, col, eye){
   const x = Math.round(cx) - 5, y = Math.round(fy) - 11;
-  R(x, fy - 1, 11, 2, 'rgba(0,0,0,.25)');
+  R(x, fy - 1, 11, 2, 'rgba(59,36,22,.3)');
   const swish = Math.sin(G.t * 3 + cx) > 0;
   const parts = [[1, 5, 8, 6], [1, 1, 8, 5], [1, 0, 2, 2], [7, 0, 2, 2], swish ? [9, 7, 3, 2] : [9, 5, 2, 4]];
   for (const p of parts) R(x + p[0] - 1, y + p[1] - 1, p[2] + 2, p[3] + 2, OUT);
   for (const p of parts) R(x + p[0], y + p[1], p[2], p[3], col);
+  R(x + 1, y + 9, 8, 2, shade(col, -0.25)); R(x + 2, y + 1, 3, 1, shade(col, 0.25)); R(x + 3, y + 6, 4, 3, shade(col, 0.15));
+  R(x + 1, y + 0, 1, 1, '#f08a9a'); R(x + 8, y + 0, 1, 1, '#f08a9a');
   R(x + 3, y + 3, 1, 1, eye); R(x + 6, y + 3, 1, 1, eye); R(x + 4, y + 4, 2, 1, '#f08a9a');
 }
 function drawButterfly(x, y){
@@ -409,115 +2112,278 @@ function drawBang(x, y){ const b = Math.round(Math.sin(G.t * 5) * 1.5); R(x - 2,
 
 /* ========================= desenho: cenário ========================= */
 function grass(X, Y, tx, ty){
-  R(X, Y, 16, 16, '#5fa64d');
-  for (let i = 0; i < 5; i++) R(X + (hash(tx, ty, i) * 14 | 0), Y + (hash(tx, ty, i + 9) * 14 | 0), 1, 2, '#4a8a3d');
-  R(X + (hash(tx, ty, 30) * 14 | 0), Y + (hash(tx, ty, 31) * 14 | 0), 2, 1, '#7dc25f');
+  R(X, Y, 16, 16, '#5cb83e');
+  if (hash(tx, ty, 5) > 0.55) R(X + (hash(tx, ty, 6) * 8 | 0), Y + (hash(tx, ty, 7) * 9 | 0), 8, 6, '#72c84c');
+  if (hash(tx, ty, 8) > 0.7) R(X + (hash(tx, ty, 10) * 10 | 0), Y + (hash(tx, ty, 11) * 10 | 0), 6, 5, '#4fa636');
+  for (let i = 0; i < 3; i++){
+    const gx = X + 1 + (hash(tx, ty, i) * 11 | 0), gy = Y + 2 + (hash(tx, ty, i + 9) * 10 | 0);
+    R(gx, gy, 1, 2, '#3a9030'); R(gx + 1, gy + 1, 1, 2, '#3a9030'); R(gx + 2, gy, 1, 2, '#3a9030'); R(gx + 1, gy - 1, 1, 1, '#9ee06a');
+  }
+  if (hash(tx, ty, 33) > 0.88){ const fx = X + 3 + (hash(tx, ty, 34) * 9 | 0), fy = Y + 3 + (hash(tx, ty, 35) * 9 | 0); R(fx, fy, 1, 1, '#fff6e0'); R(fx + 2, fy, 1, 1, '#fff6e0'); R(fx + 1, fy - 1, 1, 1, '#fff6e0'); R(fx + 1, fy + 1, 1, 1, '#fff6e0'); R(fx + 1, fy, 1, 1, '#f5c518'); }
 }
 function floorTile(X, Y, tx, ty, s){
   if (s.ground === 'grass') return grass(X, Y, tx, ty);
   if (s.ground === 'asphalt'){
-    R(X, Y, 16, 16, '#4a4a52'); R(X + (hash(tx, ty) * 14 | 0), Y + (hash(tx, ty, 3) * 14 | 0), 1, 1, '#5a5a62');
-    if ((ty === 4 || ty === 7) && tx % 2 === 1) R(X, Y, 1, 16, '#c8c8d0');
+    R(X, Y, 16, 16, '#5a5652'); R(X + (hash(tx, ty) * 14 | 0), Y + (hash(tx, ty, 3) * 14 | 0), 2, 1, '#6a6660'); R(X + (hash(tx, ty, 4) * 14 | 0), Y + (hash(tx, ty, 5) * 14 | 0), 1, 1, '#4a4642');
+    if ((ty === 4 || ty === 7) && G.map[ty][tx] === '.') R(X + 7, Y - 2, 2, 18, '#e8dcc0');
     return;
   }
-  if (s.ground === 'check'){ R(X, Y, 16, 16, s.floorA); R(X, Y, 8, 8, s.floorB); R(X + 8, Y + 8, 8, 8, s.floorB); return; }
-  if (s.ground === 'wood'){ R(X, Y, 16, 16, s.floorA); for (let r = 3; r < 16; r += 4) R(X, Y + r, 16, 1, s.floorB); R(X + (hash(tx, ty) * 12 | 0) + 2, Y, 1, 3, s.floorB); R(X + (hash(tx, ty, 2) * 12 | 0) + 2, Y + 8, 1, 3, s.floorB); return; }
+  if (s.ground === 'check'){
+    R(X, Y, 16, 16, s.floorA); R(X, Y, 8, 8, s.floorB); R(X + 8, Y + 8, 8, 8, s.floorB);
+    R(X, Y, 16, 1, shade(s.floorA, 0.3)); R(X, Y, 1, 16, shade(s.floorA, 0.3)); return;
+  }
+  if (s.ground === 'wood'){
+    R(X, Y, 16, 16, s.floorA);
+    for (let r = 0; r < 16; r += 4){ R(X, Y + r, 16, 1, shade(s.floorA, 0.12)); R(X, Y + r + 3, 16, 1, s.floorB); }
+    for (let r = 0; r < 4; r++){ const sx = X + ((hash(tx, ty, r) * 14) | 0) + 1; R(sx, Y + r * 4, 1, 3, s.floorB); }
+    R(X + (hash(tx, ty, 9) * 12 | 0) + 2, Y + 5 + (hash(tx, ty, 10) * 6 | 0), 2, 1, shade(s.floorB, -0.2));
+    return;
+  }
   R(X, Y, 16, 16, s.floorA); R(X + 3, Y + 3, 2, 2, s.floorB); R(X + 11, Y + 11, 2, 2, s.floorB); R(X + 11, Y + 3, 1, 1, s.floorB); R(X + 3, Y + 11, 1, 1, s.floorB);
+}
+function drawWall(X, Y, tx, ty, s){
+  const facade = ty <= 1;
+  if (!facade){
+    // topo de parede (laterais e fundo): faixa escura vista de cima
+    R(X, Y, 16, 16, shade(s.wall, -0.45)); R(X, Y, 16, 16, shade(s.wall, -0.3));
+    for (let q = 0; q < 16; q += 8) R(X + q + ((ty % 2) * 4), Y + 3, 6, 1, shade(s.wall, -0.42));
+    R(X + 1, Y + 1, 14, 1, shade(s.wall, -0.1));
+    return;
+  }
+  if (ty === 0){
+    R(X, Y, 16, 16, s.wall);
+    R(X, Y, 16, 3, shade(s.wallHi, -0.25)); R(X, Y + 3, 16, 2, s.wallHi); R(X, Y + 5, 16, 1, shade(s.wall, -0.35));
+    for (let q = 2; q < 16; q += 4) R(X + q, Y + 6, 1, 10, shade(s.wall, -0.1));
+    if (hash(tx, 0, 4) > 0.5) R(X + 6, Y + 8, 3, 3, shade(s.wall, 0.15));
+  } else {
+    R(X, Y, 16, 16, s.wall);
+    for (let q = 2; q < 16; q += 4) R(X + q, Y, 1, 6, shade(s.wall, -0.1));
+    R(X, Y + 6, 16, 1, shade(s.wall, -0.4));
+    R(X, Y + 7, 16, 8, s.wainscot || '#7a4a28'); R(X, Y + 7, 16, 1, shade(s.wainscot || '#7a4a28', 0.3));
+    R(X + 1, Y + 9, 6, 4, shade(s.wainscot || '#7a4a28', 0.1)); R(X + 9, Y + 9, 6, 4, shade(s.wainscot || '#7a4a28', 0.1));
+    R(X, Y + 15, 16, 1, shade(s.wainscot || '#7a4a28', -0.5));
+  }
+}
+function drawHouse(X, Y, tx, ty){
+  const house = Math.floor(tx / 4), k = tx % 4;
+  const wallC = ['#f2e2b8', '#f4ece0', '#e8d4c4', '#d8e4ea'][house % 4], wD = shade(wallC, -0.18), roof = house % 2 ? '#c4583e' : '#a84a34';
+  if (ty === 0){
+    R(X, Y, 16, 7, roof); for (let q = (tx % 2) * 4; q < 16; q += 8) R(X + q, Y, 1, 7, shade(roof, -0.25)); R(X, Y + 3, 16, 1, shade(roof, -0.2));
+    R(X, Y + 7, 16, 2, shade(roof, -0.5)); R(X, Y + 9, 16, 7, wallC); R(X, Y + 9, 16, 1, wD);
+    if (k === 0 || k === 3){ R(X + 3, Y + 11, 10, 5, shade(wallC, -0.5)); R(X + 4, Y + 12, 8, 4, '#6a9ac0'); R(X + 4, Y + 12, 3, 2, '#b4daf0'); R(X + 8, Y + 12, 1, 4, shade(wallC, -0.5)); }
+    if (k === 1){ R(X + 3, Y + 11, 10, 5, '#5a3418'); R(X + 4, Y + 12, 8, 4, '#a8703f'); R(X + 5, Y + 13, 6, 1, '#8a5a30'); }
+    if (k === 2){ R(X, Y + 12, 16, 4, '#8a8a90'); R(X, Y + 12, 16, 1, '#5a5a60'); }
+  } else {
+    R(X, Y, 16, 16, wallC);
+    if (k === 0 || k === 3){ R(X + 3, Y, 10, 6, shade(wallC, -0.5)); R(X + 4, Y, 8, 5, '#6a9ac0'); R(X + 8, Y, 1, 5, shade(wallC, -0.5)); R(X + 2, Y + 5, 12, 2, '#fff8ea'); R(X + 3, Y + 7, 10, 2, '#3f8a3a'); R(X + 4, Y + 6, 2, 2, '#ff7a9c'); R(X + 9, Y + 6, 2, 2, '#f5c518'); }
+    if (k === 1){ R(X + 3, Y, 10, 16, '#5a3418'); R(X + 4, Y, 8, 16, '#a8703f'); R(X + 5, Y + 2, 6, 5, '#8a5a30'); R(X + 5, Y + 9, 6, 5, '#8a5a30'); R(X + 10, Y + 8, 1, 2, '#f5c518'); R(X + 2, Y + 15, 12, 1, '#7a6a5a'); }
+    if (k === 2){ R(X, Y, 16, 16, '#8a8a90'); for (let r = 1; r < 16; r += 3) R(X, Y + r, 16, 1, '#a4a4aa'); R(X, Y, 16, 1, '#5a5a60'); }
+    R(X, Y + 13, 16, 3, 'rgba(40,24,14,.12)');
+  }
+}
+function propGround(ch, X, Y, tx, ty, s){
+  if (ch === 'Y' && G.sceneName === 'ipes' && ty === 2) return drawTile('=', X, Y, tx, ty, s);
+  if ('TYbBKj'.includes(ch)) return grass(X, Y, tx, ty);
+  floorTile(X, Y, tx, ty, s);
+}
+function drawTile(ch, X, Y, tx, ty, s){
+  if (PROPS.has(ch)) return propGround(ch, X, Y, tx, ty, s);
+  switch (ch){
+    case '#': case 'X': return drawWall(X, Y, tx, ty, s);
+    case 'f':
+      grass(X, Y, tx, ty);
+      for (let i = 0; i < 3; i++){ const fx = X + 2 + (hash(tx, ty, i + 40) * 11 | 0), fy = Y + 2 + (hash(tx, ty, i + 50) * 11 | 0); R(fx, fy, 3, 3, '#f5c518'); R(fx + 1, fy + 1, 1, 1, '#d97a00'); R(fx + 1, fy + 3, 1, 2, '#3a9030'); }
+      return;
+    case '=':
+      R(X, Y, 16, 16, '#dccba0');
+      R(X, Y, 8, 8, '#e6d6ae'); R(X + 8, Y + 8, 8, 8, '#e6d6ae'); R(X, Y + 7, 16, 1, '#c4b088'); R(X + 7, Y, 1, 16, '#c4b088'); R(X, Y + 15, 16, 1, '#c4b088'); R(X + 15, Y, 1, 16, '#c4b088');
+      R(X + (hash(tx, ty, 61) * 14 | 0), Y + (hash(tx, ty, 62) * 14 | 0), 1, 1, '#a88c5c');
+      if (G.sceneName === 'ipes') for (let i = 0; i < 6; i++) R(X + (hash(tx, ty, i + 60) * 14 | 0), Y + (hash(tx, ty, i + 70) * 14 | 0), 2, 1, i % 2 ? '#f5c518' : '#ffd84a');
+      return;
+    case 'w': {
+      R(X, Y, 16, 16, '#4a9ad0');
+      if (tileAt(tx, ty - 1) !== 'w'){ R(X, Y, 16, 2, '#5a8a3a'); R(X, Y + 2, 16, 2, '#3a78a8'); R(X, Y + 4, 16, 1, '#7cc0e8'); }
+      if (tileAt(tx - 1, ty) !== 'w') R(X, Y, 2, 16, '#3a78a8');
+      if (tileAt(tx + 1, ty) !== 'w') R(X + 14, Y, 2, 16, '#3a78a8');
+      const o = (G.t * 5 + tx * 3) % 14 | 0; R(X + o, Y + 7 + (ty % 2) * 4, 3, 1, '#a8dcf4'); R(X + (o + 7) % 14, Y + 12 - (ty % 2) * 4, 2, 1, '#a8dcf4');
+      if (Math.sin(G.t * 2 + tx * 1.7 + ty) > 0.85) R(X + 7, Y + 9, 1, 1, '#ffffff');
+      return; }
+    case 'h':
+      grass(X, Y, tx, ty);
+      R(X, Y + 13, 16, 3, 'rgba(40,24,14,.25)');
+      R(X, Y + 1, 16, 14, '#24521f'); R(X + 1, Y, 14, 2, '#24521f');
+      R(X + 1, Y + 1, 14, 12, '#3f8a3a'); R(X + 1, Y + 10, 14, 3, '#2f6e2e'); R(X + 2, Y + 2, 6, 4, '#5aa848'); R(X + 9, Y + 3, 5, 3, '#5aa848');
+      R(X + 3, Y + 2, 2, 1, '#8cc85a'); R(X + 10, Y + 3, 2, 1, '#8cc85a');
+      if (hash(tx, ty, 44) > 0.6){ R(X + 4, Y + 7, 2, 2, '#e0304a'); R(X + 11, Y + 6, 2, 2, '#e0304a'); R(X + 4, Y + 7, 1, 1, '#ff8a9a'); }
+      return;
+    case 'H': return drawHouse(X, Y, tx, ty);
+    case 'r':
+      R(X, Y, 16, 16, '#6a665e');
+      R(X + (hash(tx, ty, 3) * 14 | 0), Y + (hash(tx, ty, 4) * 14 | 0), 2, 1, '#7a766c');
+      for (let i = 0; i < 9; i++) R(X + (hash(tx, ty, i + 60) * 15 | 0), Y + (hash(tx, ty, i + 70) * 15 | 0), i % 3 ? 2 : 1, 1, i % 2 ? '#e8d040' : '#c9b02c');
+      if (ty === 3) { R(X, Y, 16, 2, '#9a9488'); R(X, Y + 2, 16, 1, '#4e4a44'); }
+      if (ty === 5) { R(X, Y + 14, 16, 2, '#9a9488'); R(X, Y + 13, 16, 1, '#4e4a44'); }
+      if (ty === 4 && tx % 2 === 0) R(X + 2, Y + 7, 10, 2, '#e8e0c8');
+      return;
+  }
+  floorTile(X, Y, tx, ty, s);
 }
 function drawTiles(){
   const s = G.scene.style;
-  for (let ty = 0; ty < ROWS; ty++) for (let tx = 0; tx < COLS; tx++){
-    const ch = G.map[ty][tx], X = tx * TILE, Y = ty * TILE;
-    switch (ch){
-      case '#': case 'X':
-        R(X, Y, 16, 16, s.wall); R(X, Y, 16, 2, s.wallHi); R(X, Y + 14, 16, 2, 'rgba(0,0,0,.25)');
-        R(X, Y + 7, 16, 1, 'rgba(0,0,0,.12)'); R(X + (tx % 2 ? 4 : 12), Y + 2, 1, 5, 'rgba(0,0,0,.12)'); break;
-      case 'f':
-        grass(X, Y, tx, ty);
-        for (let i = 0; i < 3; i++){ const fx = X + 2 + (hash(tx, ty, i + 40) * 11 | 0), fy = Y + 2 + (hash(tx, ty, i + 50) * 11 | 0); R(fx, fy, 3, 3, '#f5c518'); R(fx + 1, fy + 1, 1, 1, '#d97a00'); }
-        break;
-      case '=':
-        R(X, Y, 16, 16, '#ddd3c2'); R(X, Y + 7, 16, 1, '#c4b8a4');
-        R(X + (ty % 2 ? 4 : 12), Y, 1, 7, '#c4b8a4'); R(X + (ty % 2 ? 12 : 4), Y + 8, 1, 8, '#c4b8a4');
-        for (let i = 0; i < 5; i++) R(X + (hash(tx, ty, i + 60) * 14 | 0), Y + (hash(tx, ty, i + 70) * 14 | 0), 2, 2, i % 2 ? '#f5c518' : '#ffd84a');
-        break;
-      case 'w': {
-        R(X, Y, 16, 16, '#3f7fc6');
-        const o = (G.t * 5 + tx * 3) % 14 | 0; R(X + o, Y + 4 + (ty % 2) * 6, 3, 1, '#8cc4f0'); R(X + (o + 7) % 14, Y + 10 - (ty % 2) * 5, 2, 1, '#8cc4f0');
-        break; }
-      case 'T': case 'Y':
-        grass(X, Y, tx, ty); R(X + 6, Y + 4, 4, 12, '#6b4a2b'); R(X + 6, Y + 4, 1, 12, '#4f351e'); break;
-      case 'h':
-        grass(X, Y, tx, ty); R(X, Y + 2, 16, 13, '#2f6b35'); R(X + 1, Y + 3, 14, 9, '#3f8a45');
-        R(X + 3, Y + 5, 2, 2, '#5aa85a'); R(X + 10, Y + 4, 2, 2, '#5aa85a'); break;
-      case 'C':
-        floorTile(X, Y, tx, ty, s); R(X, Y + 1, 16, 6, s.counterTop); R(X, Y + 7, 16, 9, s.counter); R(X, Y + 7, 16, 1, 'rgba(0,0,0,.3)'); break;
-      case 't':
-        floorTile(X, Y, tx, ty, s); R(X + 4, Y + 11, 2, 4, '#3a2a20'); R(X + 10, Y + 11, 2, 4, '#3a2a20');
-        R(X + 2, Y + 3, 12, 9, OUT); R(X + 3, Y + 4, 10, 7, s.table); R(X + 6, Y + 5, 4, 3, s.cup); R(X + 6, Y + 5, 4, 1, 'rgba(255,255,255,.4)'); break;
-      case 'S':
-        floorTile(X, Y, tx, ty, s); R(X + 1, Y + 2, 14, 12, '#3a0d18'); R(X + 2, Y + 3, 12, 6, '#b0283c'); R(X + 2, Y + 9, 12, 4, '#8a1d2e'); break;
-      case 'p':
-        floorTile(X, Y, tx, ty, s); R(X + 5, Y + 10, 6, 5, '#9a5a32'); R(X + 3, Y + 3, 10, 8, '#2f7a3c'); R(X + 5, Y + 1, 6, 4, '#3f9a4c'); break;
-      case 'b':
-        grass(X, Y, tx, ty); R(X + 1, Y + 5, 14, 4, '#8a5a30'); R(X + 1, Y + 5, 14, 1, '#a8703f'); R(X + 1, Y + 10, 14, 2, '#6b4227');
-        R(X + 2, Y + 12, 2, 4, '#3a2a20'); R(X + 12, Y + 12, 2, 4, '#3a2a20'); break;
-      case 'H': {
-        const house = Math.floor(tx / 4), cols = ['#dfe6c8', '#f2efe6', '#e8dcc0', '#cfdde6'];
-        if (ty === 0){
-          R(X, Y, 16, 16, house % 2 ? '#b5523b' : '#9a4632');
-          for (let r = 3; r < 16; r += 4) R(X, Y + r, 16, 1, 'rgba(0,0,0,.18)');
-          R(X, Y + 14, 16, 2, '#6b2e22');
-        } else {
-          R(X, Y, 16, 16, cols[house % 4]); R(X, Y + 14, 16, 2, 'rgba(0,0,0,.15)');
-          const k = tx % 4;
-          if (k === 1){ R(X + 1, Y + 3, 14, 13, OUT); R(X + 2, Y + 4, 12, 12, '#e8e8ec'); for (let r = 6; r < 16; r += 3) R(X + 2, Y + r, 12, 1, '#c4c4cc'); }
-          else if (k === 3){ R(X + 4, Y + 3, 8, 7, OUT); R(X + 5, Y + 4, 6, 5, '#7a8a96'); R(X + 7, Y + 4, 1, 5, OUT); R(X + 9, Y + 4, 1, 5, OUT); }
-          else if (k === 0){ R(X, Y + 9, 16, 7, '#c9a87a'); R(X, Y + 9, 16, 1, '#a88a5a'); for (let q = 1; q < 16; q += 3) R(X + q, Y + 11, 1, 5, '#a88a5a'); }
-        }
-        break; }
-      case 'r':
-        R(X, Y, 16, 16, '#6e6a60');
-        for (let i = 0; i < 9; i++) R(X + (hash(tx, ty, i + 60) * 15 | 0), Y + (hash(tx, ty, i + 70) * 15 | 0), i % 3 ? 2 : 1, 1, i % 2 ? '#e8d040' : '#c9b02c');
-        if (ty === 3) R(X, Y, 16, 1, '#8a867a');
-        if (ty === 5) R(X, Y + 15, 16, 1, '#8a867a');
-        break;
-      case 'K':
-        grass(X, Y, tx, ty); R(X, Y + 5, 16, 11, '#8a5a30'); R(X, Y + 5, 16, 1, OUT);
-        for (let i = 0; i < 4; i++) R(X + i * 4, Y, 4, 6, i % 2 ? '#ff8a1f' : '#3a1a4a');
-        R(X + 2, Y + 8, 3, 3, '#ff8a1f'); R(X + 7, Y + 8, 3, 3, '#f4e2c0'); R(X + 11, Y + 8, 3, 3, '#9b6ad8'); break;
-      case 'j':
-        grass(X, Y, tx, ty); R(X + 3, Y + 6, 10, 9, OUT); R(X + 4, Y + 7, 8, 7, '#ff8a1f'); R(X + 7, Y + 4, 2, 3, '#3f7a2c');
-        R(X + 5, Y + 9, 2, 1, OUT); R(X + 9, Y + 9, 2, 1, OUT); R(X + 6, Y + 12, 4, 1, OUT);
-        if (Math.sin(G.t * 5 + tx) > 0.2){ R(X + 5, Y + 9, 2, 1, '#ffe066'); R(X + 9, Y + 9, 2, 1, '#ffe066'); } break;
-      case 'B':
-        grass(X, Y, tx, ty); R(X + 5, Y + 4, 6, 11, OUT); R(X + 6, Y + 5, 4, 9, '#b8c4cc'); R(X + 6, Y + 5, 4, 2, '#3f7fc6'); break;
-      case 'k': {
-        floorTile(X, Y, tx, ty, s); const cc = ['#3c7cc0', '#e8e8f0', '#2a2a30', '#c06030'][(hash(tx, ty, 7) * 4) | 0];
-        R(X + 2, Y + 1, 12, 14, OUT); R(X + 3, Y + 2, 10, 12, cc); R(X + 4, Y + 4, 8, 3, '#9bd0e8'); R(X + 4, Y + 10, 8, 2, 'rgba(0,0,0,.25)'); break; }
-      default: floorTile(X, Y, tx, ty, s);
-    }
-  }
+  for (let ty = 0; ty < ROWS; ty++) for (let tx = 0; tx < COLS; tx++) drawTile(G.map[ty][tx], tx * TILE, ty * TILE, tx, ty, s);
 }
-function drawCanopies(){
-  for (let ty = 0; ty < ROWS; ty++) for (let tx = 0; tx < COLS; tx++){
-    const ch = G.map[ty][tx]; if (ch !== 'T' && ch !== 'Y') continue;
-    const X = tx * TILE, Y = ty * TILE;
-    if (ch === 'Y' && G.scene.style.sibi){
-      const p = G.player, under = G.state !== 'title' && p.x > X - 9 && p.x < X + 25 && p.y - 16 < Y - 5 && p.y > Y - 22;
-      ctx.globalAlpha = under ? 0.55 : 1;
-      R(X + 7, Y - 6, 2, 10, '#5a3e24'); R(X + 3, Y - 8, 2, 6, '#5a3e24'); R(X + 11, Y - 9, 2, 7, '#5a3e24');
-      R(X - 5, Y - 20, 26, 2, '#3f6b2a'); R(X - 7, Y - 18, 30, 11, '#3f6b2a'); R(X - 3, Y - 7, 22, 2, '#3f6b2a');
-      R(X - 5, Y - 18, 26, 9, '#6a9a3a'); R(X - 2, Y - 19, 20, 2, '#6a9a3a');
-      for (let i = 0; i < 6; i++) R(X - 4 + (hash(tx, ty, i + 80) * 22 | 0), Y - 17 + (hash(tx, ty, i + 90) * 8 | 0), 3, 2, '#8cc04a');
-      for (let i = 0; i < 9; i++) R(X - 5 + (hash(tx, ty, i + 100) * 26 | 0), Y - 18 + (hash(tx, ty, i + 110) * 11 | 0), 1, 1, '#e8d040');
-      ctx.globalAlpha = 1;
-      continue;
-    }
-    const [a, b, c] = ch === 'Y' ? ['#c98f00', '#f5c518', '#fff07a'] : ['#24552b', '#357a3d', '#4e9a4f'];
-    R(X - 1, Y - 13, 18, 2, a); R(X - 3, Y - 11, 22, 12, a); R(X - 1, Y + 1, 18, 2, a);
-    R(X - 1, Y - 11, 18, 11, b); R(X + 1, Y - 12, 14, 2, b);
-    for (let i = 0; i < 6; i++) R(X - 1 + (hash(tx, ty, i + 80) * 16 | 0), Y - 10 + (hash(tx, ty, i + 90) * 9 | 0), 2, 2, c);
+/* ========================= objetos com profundidade (ordenados por y) ========================= */
+const PROPS = new Set(['T', 'Y', 'C', 't', 'b', 'B', 'K', 'j', 'S', 'k', 'p']);
+const canopyCache = new Map();
+function canopy(kind, seed, w, h){
+  const key = kind + seed + 'x' + w + 'x' + h;
+  if (canopyCache.has(key)) return canopyCache.get(key);
+  const P = kind === 'sibi'
+    ? { base:'#5e9a36', lite:'#86c24a', hi:'#b2dc68', dark:'#3e6e28', deep:'#2f5a22', flw:['#f5c518', '#ffe066'] }
+    : kind === 'plant'
+    ? { base:'#3f9a4c', lite:'#62bc5c', hi:'#94dc7a', dark:'#2c7438', deep:'#215c2c' }
+    : { base:'#3f8a3a', lite:'#62b048', hi:'#94d468', dark:'#2c6a2c', deep:'#1f5424' };
+  const g = Array.from({ length: h + 2 }, () => Array(w + 2).fill(null));
+  const cx = (w + 2) / 2, cy = (h + 2) / 2;
+  // blob feito de vários círculos (tufos de folha)
+  const lobes = [[0, 0, 0.5]];
+  for (let i = 0; i < 9; i++){ const a = i / 9 * Math.PI * 2 + hash(seed, i, 3); lobes.push([Math.cos(a) * 0.3, Math.sin(a) * 0.28, 0.22 + hash(seed, i, 4) * 0.08]); }
+  for (let y = 1; y <= h; y++) for (let x = 1; x <= w; x++){
+    const nx = (x - cx) / w, ny = (y - cy) / h;
+    let inside = false, top = 0;
+    for (const [lx, ly, r] of lobes){ const dx = nx - lx, dy = (ny - ly) * (w / h) * 0.9; if (dx * dx + dy * dy < r * r){ inside = true; top = Math.max(top, 1 - Math.sqrt(dx * dx + dy * dy) / r); } }
+    if (!inside) continue;
+    const light = -nx * 0.6 - ny * 1.1 + (hash(x >> 2, y >> 2, seed) - 0.5) * 0.5;
+    g[y][x] = ny > 0.3 ? (ny > 0.42 ? P.deep : P.dark) : light > 0.55 ? P.hi : light > 0.1 ? P.lite : light > -0.35 ? P.base : P.dark;
+    if (top < 0.12 && ny > -0.1 && g[y][x] !== P.deep) g[y][x] = P.dark;
+  }
+  // textura de folhas: pequenos "u"
+  for (let i = 0; i < w * h / 26; i++){
+    const x = 2 + (hash(seed, i, 7) * (w - 3) | 0), y = 2 + (hash(seed, i, 8) * (h - 4) | 0);
+    if (!g[y][x] || !g[y + 1] || !g[y + 1][x + 2]) continue;
+    const c = shade(g[y][x], -0.22); g[y][x] = c; g[y + 1][x + 1] = c; g[y][x + 2] = c;
+  }
+  if (P.flw) for (let i = 0; i < w * h / 22; i++){
+    const x = 1 + (hash(seed, i, 11) * w | 0), y = 1 + (hash(seed, i, 12) * h | 0);
+    if (g[y][x] && g[y][x] !== P.deep){ g[y][x] = P.flw[i % 2]; if (i % 3 === 0 && g[y][x + 1]) g[y][x + 1] = P.flw[0]; }
+  }
+  const c = gridCanvas(outlineGrid(g));
+  canopyCache.set(key, c); return c;
+}
+function propSortY(ch, tx, ty){ return ty * TILE + (ch === 'T' || ch === 'Y' ? 13 : 15); }
+function treeBox(ch, tx, ty){
+  const X = tx * TILE, Y = ty * TILE;
+  if (ch === 'Y') return { x: X + 8 - 30, y: Y - 60, w: 60, h: 44 };
+  const dy = ty === 0 ? 20 : 0;
+  return { x: X + 8 - 22, y: Y - 40 + dy, w: 44, h: 36 };
+}
+function playerBehind(box, baseY){
+  const p = G.player;
+  return G.state !== 'title' && p.y < baseY && p.x + 6 > box.x && p.x - 6 < box.x + box.w && p.y - 28 < box.y + box.h - 4 && p.y > box.y + 6;
+}
+function drawProp(ch, tx, ty){
+  const X = tx * TILE, Y = ty * TILE, s = G.scene.style, L = tileAt(tx - 1, ty);
+  switch (ch){
+    case 'Y': {
+      const box = treeBox(ch, tx, ty);
+      R(X - 4, Y + 11, 24, 4, 'rgba(40,24,14,.22)');
+      R(X + 5, Y - 26, 6, 41, '#3e2a18'); R(X + 6, Y - 26, 4, 40, '#7a5434'); R(X + 6, Y - 26, 1, 40, '#9a7048'); R(X + 9, Y - 26, 1, 40, '#5a3c24');
+      R(X + 3, Y + 12, 3, 3, '#5a3c24'); R(X + 10, Y + 12, 3, 3, '#5a3c24');
+      R(X + 1, Y - 24, 5, 2, '#5a3c24'); R(X - 1, Y - 27, 3, 4, '#5a3c24'); R(X + 10, Y - 22, 6, 2, '#5a3c24'); R(X + 15, Y - 26, 2, 5, '#5a3c24');
+      ctx.globalAlpha = playerBehind(box, Y + 13) ? 0.5 : 1;
+      ctx.drawImage(canopy('sibi', tx * 7 + ty, 58, 42), box.x, box.y);
+      ctx.globalAlpha = 1; break; }
+    case 'T': {
+      const box = treeBox(ch, tx, ty);
+      R(X - 2, Y + 11, 20, 4, 'rgba(40,24,14,.25)');
+      R(X + 4, Y - 8, 8, 23, '#3e2a18'); R(X + 5, Y - 8, 6, 22, '#8a5a32'); R(X + 5, Y - 8, 2, 22, '#a8703f'); R(X + 10, Y - 8, 1, 22, '#5a3a22');
+      R(X + 2, Y + 12, 3, 3, '#5a3a22'); R(X + 11, Y + 12, 3, 3, '#5a3a22');
+      ctx.globalAlpha = playerBehind(box, Y + 13) ? 0.5 : 1;
+      ctx.drawImage(canopy('tree', tx * 5 + ty * 3, 42, 34), box.x, box.y);
+      ctx.globalAlpha = 1; break; }
+    case 'C': {
+      const top = s.counterTop, fr = s.counter, o = shade(fr, -0.5);
+      R(X, Y - 7, 16, 1, shade(top, -0.4)); R(X, Y - 6, 16, 8, top); R(X, Y - 6, 16, 1, shade(top, 0.3)); R(X, Y + 1, 16, 1, shade(top, -0.2));
+      R(X, Y + 2, 16, 13, fr); R(X, Y + 2, 16, 1, o); R(X, Y + 14, 16, 2, o);
+      R(X + 2, Y + 4, 12, 8, shade(fr, 0.12)); R(X + 2, Y + 4, 12, 1, shade(fr, 0.3)); R(X + 2, Y + 11, 12, 1, shade(fr, -0.25));
+      if (L !== 'C'){ R(X, Y - 6, 1, 21, o); }
+      if (tileAt(tx + 1, ty) !== 'C') R(X + 15, Y - 6, 1, 21, o);
+      const k = hash(tx, ty, 21);
+      if (G.sceneName === 'acai'){
+        if (k > 0.7){ R(X + 3, Y - 9, 10, 5, '#3a1040'); R(X + 4, Y - 10, 8, 2, '#7a2a80'); R(X + 4, Y - 11, 2, 1, '#f5c518'); R(X + 8, Y - 11, 2, 1, '#f4f0ea'); }
+        else if (k > 0.45){ R(X + 4, Y - 13, 8, 9, '#4a3a50'); R(X + 5, Y - 12, 6, 4, '#9bd0e8'); R(X + 5, Y - 7, 6, 2, '#2a1a30'); }
+      } else if (G.sceneName === 'cafe'){
+        if (k > 0.66){ R(X + 3, Y - 16, 10, 12, '#2a1a12'); R(X + 4, Y - 15, 8, 6, '#6a6a70'); R(X + 5, Y - 9, 6, 3, '#3a2a20'); R(X + 6, Y - 18, 4, 2, '#8a8a90'); }
+        else if (k > 0.33){ R(X + 2, Y - 10, 12, 5, '#f4e8d0'); R(X + 3, Y - 12, 4, 3, '#e8a0b0'); R(X + 9, Y - 12, 4, 3, '#c08850'); R(X + 4, Y - 13, 2, 1, '#d0283c'); }
+        else { R(X + 5, Y - 10, 5, 5, '#f4f0ea'); R(X + 10, Y - 9, 2, 2, '#f4f0ea'); R(X + 6, Y - 10, 3, 1, '#6a4a2a'); }
+      }
+      break; }
+    case 't': {
+      const tb = s.table;
+      R(X, Y + 12, 16, 3, 'rgba(40,24,14,.22)');
+      R(X + 7, Y + 5, 2, 9, shade(tb, -0.5)); R(X + 4, Y + 13, 8, 2, shade(tb, -0.5));
+      R(X - 1, Y - 2, 18, 9, shade(tb, -0.5)); R(X, Y - 1, 16, 7, tb); R(X + 1, Y - 1, 14, 1, shade(tb, 0.35)); R(X, Y + 5, 16, 1, shade(tb, -0.2)); R(X, Y + 6, 16, 1, shade(tb, -0.35));
+      R(X + 5, Y - 3, 6, 5, shade(s.cup, -0.45)); R(X + 6, Y - 2, 4, 3, s.cup); R(X + 6, Y - 2, 4, 1, shade(s.cup, 0.4));
+      if (G.sceneName === 'acai'){ R(X + 6, Y - 3, 1, 1, '#f5c518'); R(X + 8, Y - 3, 1, 1, '#e0566f'); }
+      break; }
+    case 'b': {
+      if (L === 'b') break;
+      const o = '#5a3418';
+      R(X, Y + 12, 32, 4, 'rgba(40,24,14,.25)');
+      R(X + 2, Y - 10, 28, 12, o); R(X + 3, Y - 9, 26, 3, '#c08850'); R(X + 3, Y - 5, 26, 3, '#a8703f'); R(X + 3, Y - 9, 26, 1, '#e0b070'); R(X + 3, Y - 6, 26, 1, '#8a5a30');
+      R(X + 4, Y + 2, 3, 13, o); R(X + 25, Y + 2, 3, 13, o);
+      R(X, Y + 2, 32, 6, o); R(X + 1, Y + 3, 30, 3, '#c08850'); R(X + 1, Y + 3, 30, 1, '#e0b070'); R(X + 1, Y + 6, 30, 1, '#8a5a30');
+      R(X, Y - 1, 3, 9, '#3e2a18'); R(X + 29, Y - 1, 3, 9, '#3e2a18');
+      break; }
+    case 'B': {
+      R(X + 2, Y + 12, 12, 3, 'rgba(40,24,14,.25)');
+      R(X + 4, Y - 2, 8, 17, '#3e4a54'); R(X + 5, Y - 1, 6, 15, '#a8b4bc'); R(X + 5, Y - 1, 2, 15, '#d4dde2'); R(X + 4, Y + 12, 8, 3, '#5a6670');
+      R(X + 1, Y - 7, 14, 6, '#3e4a54'); R(X + 2, Y - 6, 12, 4, '#c4cfd6'); R(X + 3, Y - 5, 10, 2, '#4a9ad0'); R(X + 4, Y - 5, 3, 1, '#a8dcf4');
+      R(X + 7, Y - 9, 2, 3, '#3e4a54'); if (Math.sin(G.t * 6) > 0) R(X + 9, Y - 10, 1, 1, '#a8dcf4');
+      break; }
+    case 'K': {
+      if (L === 'K') break;
+      const k = (tx * 3) % 3, awn = [['#ff8a1f', '#3a1a4a'], ['#9b6ad8', '#f4e2c0'], ['#5ef07a', '#3a1a4a']][k];
+      R(X, Y + 12, 32, 4, 'rgba(40,24,14,.25)');
+      R(X + 2, Y - 12, 2, 16, '#3e2a18'); R(X + 28, Y - 12, 2, 16, '#3e2a18');
+      R(X, Y + 1, 32, 15, '#4a2c16'); R(X + 1, Y + 2, 30, 13, '#a8703f'); R(X + 1, Y + 2, 30, 2, '#c99058'); for (let i = 4; i < 32; i += 6) R(X + i, Y + 5, 1, 10, '#8a5a30');
+      R(X - 1, Y - 16, 34, 8, shade(awn[0], -0.5));
+      for (let i = 0; i < 8; i++) R(X + i * 4, Y - 15, 4, 6, awn[i % 2]);
+      for (let i = 0; i < 8; i++) R(X + i * 4 + 1, Y - 9, 2, 2, awn[i % 2]);
+      R(X, Y - 15, 32, 1, 'rgba(255,255,255,.3)');
+      const items = [['#ff8a1f', '#ffb060'], ['#f4e2c0', '#ffffff'], ['#e0566f', '#ff9ab0']][k];
+      for (let i = 0; i < 5; i++){ R(X + 3 + i * 6, Y - 2, 4, 4, shade(items[0], -0.4)); R(X + 4 + i * 6, Y - 1, 2, 2, items[i % 2]); }
+      break; }
+    case 'j': {
+      R(X + 2, Y + 12, 12, 3, 'rgba(40,24,14,.25)');
+      R(X + 2, Y + 3, 12, 12, '#8a3a10'); R(X + 3, Y + 4, 10, 10, '#ff8a1f'); R(X + 4, Y + 4, 3, 3, '#ffb060'); R(X + 7, Y + 4, 1, 10, '#e06a10'); R(X + 10, Y + 4, 1, 10, '#e06a10');
+      R(X + 7, Y, 2, 4, '#3f7a2c'); R(X + 9, Y + 1, 3, 1, '#3f7a2c');
+      R(X + 5, Y + 7, 2, 2, '#5a2208'); R(X + 9, Y + 7, 2, 2, '#5a2208'); R(X + 5, Y + 11, 6, 1, '#5a2208'); R(X + 6, Y + 12, 1, 1, '#5a2208'); R(X + 9, Y + 12, 1, 1, '#5a2208');
+      if (Math.sin(G.t * 5 + tx) > 0.2){ R(X + 5, Y + 7, 2, 2, '#ffe066'); R(X + 9, Y + 7, 2, 2, '#ffe066'); }
+      break; }
+    case 'S': {
+      R(X + 1, Y - 5, 14, 20, '#2a0a14'); R(X + 2, Y - 4, 12, 9, '#b0283c'); R(X + 2, Y - 4, 12, 1, '#d84a5e'); R(X + 3, Y - 2, 1, 6, '#c83a50');
+      R(X + 2, Y + 6, 12, 6, '#8a1d2e'); R(X + 2, Y + 6, 12, 1, '#a02a3c');
+      R(X, Y + 3, 2, 9, '#1a0a10'); R(X + 14, Y + 3, 2, 9, '#1a0a10');
+      break; }
+    case 'p': {
+      R(X + 2, Y + 12, 12, 3, 'rgba(40,24,14,.25)');
+      ctx.drawImage(canopy('plant', tx + ty * 9, 18, 18), X - 2, Y - 14);
+      R(X + 3, Y + 4, 10, 11, '#6a3a1e'); R(X + 4, Y + 5, 8, 9, '#c06a3a'); R(X + 4, Y + 5, 8, 2, '#e08a50'); R(X + 4, Y + 12, 8, 2, '#9a4a22');
+      break; }
+    case 'k': {
+      if (L === 'k') break;
+      const cc = ['#3c7cc0', '#e8e8f0', '#4a4a52', '#c06030', '#5aa070'][(hash(tx, ty, 7) * 5) | 0], o = shade(cc, -0.6);
+      R(X + 1, Y + 12, 30, 4, 'rgba(20,20,30,.3)');
+      R(X + 3, Y + 9, 5, 6, '#1e1c22'); R(X + 24, Y + 9, 5, 6, '#1e1c22');
+      R(X + 2, Y - 12, 28, 24, o);
+      R(X + 3, Y - 11, 26, 22, cc);
+      R(X + 6, Y - 14, 20, 3, o); R(X + 7, Y - 13, 18, 2, shade(cc, 0.2));
+      R(X + 5, Y - 9, 22, 8, '#2a3a4a'); R(X + 6, Y - 8, 20, 6, '#7ab4d4'); R(X + 7, Y - 8, 5, 2, '#c8e8f4');
+      R(X + 3, Y - 1, 26, 1, shade(cc, 0.3));
+      R(X + 4, Y + 4, 5, 3, '#fff4c0'); R(X + 23, Y + 4, 5, 3, '#fff4c0'); R(X + 11, Y + 5, 10, 2, shade(cc, -0.3));
+      R(X + 3, Y + 9, 26, 2, '#8a8a94');
+      break; }
   }
 }
 function signText(x, y, w, text, bg, fg){
@@ -596,9 +2462,10 @@ const SCENES = {
     }
   },
   acai: {
-    name: 'Açaí da Barra', music: 'acai', spawn: [7, 7, 'up'],
-    style: { ground:'check', floorA:'#efe3f2', floorB:'#dcc7e6', wall:'#6b2d6b', wallHi:'#8f4a8f', counterTop:'#c99bd6', counter:'#4f1f52', table:'#f3e6c8', cup:'#5b1f5e' },
+    name: 'Açaí da Barra', music: 'acai', spawn: [7, 8, 'up'],
+    style: { ground:'check', floorA:'#efe3f2', floorB:'#dcc7e6', wall:'#6b2d6b', wallHi:'#8f4a8f', counterTop:'#c99bd6', counter:'#4f1f52', table:'#f3e6c8', cup:'#5b1f5e', wainscot:'#4f1f52' },
     map: [
+      '###############',
       '###############',
       '#.............#',
       '#CCCCCCCCCCCCC#',
@@ -607,15 +2474,18 @@ const SCENES = {
       '#.............#',
       '#.t.......t...#',
       '#.............#',
-      '#.............#',
       '###############'],
     tileTalk: { t: 'Uma mesa meio grudenta de leite condensado. Clássico.' },
     objective: () => G.flags.acai ? 'Saia pela porta' : 'Peça um açaí no balcão',
-    drawOver(){ signText(76, 2, 88, 'AÇAÍ DA BARRA', '#2a1430', '#f5c518'); },
+    drawOver(){
+      signText(76, 4, 88, 'AÇAÍ DA BARRA', '#2a1430', '#f5c518');
+      for (const bx of [22, 178]){ R(bx, 6, 40, 20, '#3a1a10'); R(bx + 1, 7, 38, 18, '#24301e'); for (let r = 10; r < 23; r += 4){ R(bx + 4, r, 18, 1, '#e8e0c8'); R(bx + 28, r, 7, 1, '#f5c518'); } }
+      R(170, 2, 1, 4, '#3a1a10'); R(30, 2, 1, 4, '#3a1a10');
+    },
     setup: () => [
-      { kind:'npc', ...at(7, 1), dir:'down', pal: PAL.atendente, quest: () => !G.flags.acai, talk: talkAtendente },
-      { kind:'npc', ...at(11, 4), dir:'left', pal: PAL.cliente, talk: () => say('Eu venho aqui toda semana. Toda. Semana. Sem arrependimentos.', 'Cliente') },
-      { kind:'cat', ...at(12, 7), id:'c1', col:'#e8913a', eye:'#1a1020', msg:'Um gato laranja te encara. Ele claramente quer o seu açaí. Você faz carinho e ele aprova.' },
+      { kind:'npc', ...at(7, 2), dir:'down', pal: PAL.atendente, quest: () => !G.flags.acai, talk: talkAtendente },
+      { kind:'npc', ...at(11, 5), dir:'left', pal: PAL.cliente, talk: () => say('Eu venho aqui toda semana. Toda. Semana. Sem arrependimentos.', 'Cliente') },
+      { kind:'cat', ...at(12, 8), id:'c1', col:'#e8913a', eye:'#1a1020', msg:'Um gato laranja te encara. Ele claramente quer o seu açaí. Você faz carinho e ele aprova.' },
       { kind:'exit', x:112, y:144, w:16, h:16, door:true, open: () => G.flags.acai, to:'ipes', locked: () => ['Oxi, e eu vou embora sem açaí?', CONFIG.nome] }
     ],
     async onEnter(){
@@ -630,20 +2500,21 @@ const SCENES = {
     map: [
       'HHHHHHHHHHHHHHH',
       'HHHHHHHHHHHHHHH',
-      '===Y=====Y=====',
+      '=Y===Y===Y===Y=',
       'rrrrrrrrrrrrrrr',
       'rrrrrrrrrrrrrrr',
       'rrrrrrrrrrrrrrr',
-      'Y.Y.Y.Y.Y.Y.Y.Y',
+      'Y..Y..Y..Y..Y..',
       '.f...f....f...f',
-      'Y..Y...Y......Y',
+      '...............',
       'hhhhhhhhhhhhhhh'],
     tileTalk: {
       Y: 'Uma árvore enorme, de galhos compridos. Ela não para de soltar florzinha amarela.',
       H: 'As casas da rua. Todo mundo varrendo florzinha da garagem.'
     },
     objective: () => G.flags.ipes ? 'Siga pela rua →' : G.flags.flores ? 'Tire uma foto no ponto que brilha' : `Junte florzinhas amarelas brilhando (${G.flowers}/5)`,
-    drawOver(){
+    drawOver(){},
+    drawTop(){
       const s = G.ents.find(e => e.kind === 'spot');
       if (s && G.flags.flores && !G.flags.ipes){
         const b = Math.round(Math.sin(G.t * 4) * 1.5);
@@ -676,7 +2547,7 @@ const SCENES = {
       'hj..........j.h',
       '===============',
       'h.............h',
-      'h.wwwww...b..Bh',
+      'h.wwwww...bb.Bh',
       'h.wwwwww......h',
       'h..wwww...f...h',
       'hhhhhhhhhhhhhhh'],
@@ -708,8 +2579,9 @@ const SCENES = {
   },
   cafe: {
     name: 'Kaori Café', music: 'cafe', spawn: [7, 8, 'up'],
-    style: { ground:'wood', floorA:'#a8703f', floorB:'#93602f', wall:'#5a3a26', wallHi:'#7a5236', counterTop:'#d8b98c', counter:'#6b4227', table:'#e9d8b8', cup:'#f4f0ea' },
+    style: { ground:'wood', floorA:'#a8703f', floorB:'#93602f', wall:'#5a3a26', wallHi:'#7a5236', counterTop:'#d8b98c', counter:'#6b4227', table:'#e9d8b8', cup:'#f4f0ea', wainscot:'#6b4227' },
     map: [
+      '###############',
       '###############',
       '#p...........p#',
       '#....CCCCC....#',
@@ -717,7 +2589,6 @@ const SCENES = {
       '#.t..t...t..t.#',
       '#.............#',
       '#.t..t...t..t.#',
-      '#.............#',
       '#p...........p#',
       '###############'],
     tileTalk: {
@@ -726,41 +2597,43 @@ const SCENES = {
     },
     objective: () => G.flags.cafe ? 'Vá para o cinema (porta)' : 'Fale com o barista',
     drawOver(){
-      signText(84, 2, 72, 'KAORI CAFÉ', '#2a1a10', '#fff4d6');
-      R(24, 4, 10, 8, '#3a2216'); R(25, 5, 3, 3, '#f4f0ea'); R(29, 5, 3, 3, '#e08a9a');
+      signText(84, 4, 72, 'KAORI CAFÉ', '#2a1a10', '#fff4d6');
+      for (const fx of [40, 180]){ R(fx, 7, 18, 14, '#3a2216'); R(fx + 1, 8, 16, 12, fx < 100 ? '#f4d8e0' : '#d8ecf4'); R(fx + 5, 11, 8, 6, fx < 100 ? '#e08a9a' : '#9bd0e8'); }
+      R(100, 18, 40, 2, '#3a2216'); for (let i = 0; i < 5; i++){ R(103 + i * 7, 13, 5, 5, ['#f4f0ea', '#e08a9a', '#9bd0e8', '#f4f0ea', '#c8e0a0'][i]); R(104 + i * 7, 14, 3, 1, 'rgba(255,255,255,.6)'); }
       R(206, 4, 10, 8, '#3a2216'); R(207, 5, 3, 3, '#f4f0ea'); R(211, 5, 3, 3, '#9bd0e8');
     },
     setup: () => [
-      { kind:'npc', ...at(7, 1), dir:'down', pal: PAL.barista, quest: () => !G.flags.cafe, talk: talkBarista },
-      { kind:'npc', ...at(3, 6), dir:'left', pal: PAL.sims, diamond:true, talk: async () => {
+      { kind:'npc', ...at(7, 2), dir:'down', pal: PAL.barista, quest: () => !G.flags.cafe, talk: talkBarista },
+      { kind:'npc', ...at(3, 7), dir:'left', pal: PAL.sims, diamond:true, talk: async () => {
           await say('Tô construindo uma casa no The Sims faz 4 horas. Acabei de perceber que esqueci a porta do banheiro.', 'Cliente');
           bubble(G.player, 'Oxi.');
         } },
-      { kind:'npc', ...at(11, 4), dir:'right', pal: PAL.gamer, talk: () => say('Eu acredito que existe final feliz em Night City.', 'Cliente') },
-      { kind:'cat', ...at(12, 5), id:'c3', col:'#a3a3b0', eye:'#f5c518', msg:'O gato do café. Ele age como se fosse o dono do lugar. Talvez seja.' },
+      { kind:'npc', ...at(11, 5), dir:'right', pal: PAL.gamer, talk: () => say('Eu acredito que existe final feliz em Night City.', 'Cliente') },
+      { kind:'cat', ...at(12, 6), id:'c3', col:'#a3a3b0', eye:'#f5c518', msg:'O gato do café. Ele age como se fosse o dono do lugar. Talvez seja.' },
       { kind:'exit', x:112, y:144, w:16, h:16, door:true, open: () => G.flags.cafe, to:'cia', locked: () => ['Sem café eu não saio daqui.', CONFIG.nome] }
     ],
     async onEnter(){ await say('Kaori Café. Cheiro de café coado e de bolo saindo do forno.'); }
   },
   cia: {
     name: 'Shopping Cianê', music: 'cafe', spawn: [7, 8, 'up'],
-    style: { ground:'asphalt', wall:'#5a6a7a', wallHi:'#7a8a9a' },
+    style: { ground:'asphalt', wall:'#c8bca8', wallHi:'#e0d6c4', wainscot:'#5a6a7a' },
     map: [
       '###############',
       '###############',
       '===============',
       '...............',
-      '..k.k.....k.k..',
+      '.kk.kk...kk.kk.',
       '...............',
       '...............',
-      '..k.k.....k.k..',
+      '.kk.kk...kk.kk.',
       '...............',
       '...............'],
     tileTalk: { k: 'Um carro estacionado. Não é o seu.' },
     objective: () => 'Ache o cinema',
     drawOver(){
-      signText(64, 3, 112, 'SHOPPING CIANÊ', '#20283a', '#fff4d6');
-      R(100, 16, 40, 16, OUT); R(101, 17, 18, 15, '#9bd0e8'); R(121, 17, 18, 15, '#9bd0e8'); R(104, 19, 3, 10, 'rgba(255,255,255,.5)'); R(124, 19, 3, 10, 'rgba(255,255,255,.5)');
+      signText(10, 6, 84, 'SHOPPING CIANÊ', '#20283a', '#fff4d6'); signText(160, 6, 70, 'LOJAS', '#20283a', '#f5c518');
+      R(98, 2, 44, 30, '#3a4654'); R(100, 4, 19, 28, '#9bd0e8'); R(121, 4, 19, 28, '#9bd0e8'); R(103, 6, 3, 22, 'rgba(255,255,255,.5)'); R(124, 6, 3, 22, 'rgba(255,255,255,.5)'); R(117, 16, 1, 5, '#3a4654'); R(122, 16, 1, 5, '#3a4654');
+      for (const wx of [14, 40, 66, 166, 192, 218]) { R(wx - 1, 19, 14, 10, '#5a6a7a'); R(wx, 20, 12, 8, '#9bd0e8'); R(wx + 1, 21, 3, 3, 'rgba(255,255,255,.5)'); }
     },
     setup: () => [
       { kind:'npc', ...at(9, 2), dir:'down', pal: PAL.seguranca, quest: () => !G.flags.cia, talk: talkSeguranca }
@@ -777,18 +2650,18 @@ const SCENES = {
     drawOver: drawDrive,
     setup: () => [],
     async onEnter(){
-      const d = G.drive = { x:0, speed:0, pedX:-99, pedY:50, ped:false, braking:false, pedWalk:false, walking:false, pedObj:{ x:-99, y:0 }, carObj:{ x:56, y:116 } };
+      const d = G.drive = { x:0, speed:0, pedX:-99, pedY:50, ped:false, braking:false, pedWalk:false, walking:false, pedObj:{ x:-99, y:0 }, carObj:{ x:66, y:112 }, skidFrom:null, skidTo:null };
       await say(`Rumo ao Shopping Sorocaba. Shopping certo, dessa vez. ${CONFIG.nome} no volante.`);
       d.speed = 95; await wait(1600);
-      d.ped = true; d.pedX = W + 10; d.pedY = 50;
+      d.ped = true; d.pedX = W + 10; d.pedY = 62;
       G.qte = true; G.qtePressed = false; updateHUD();
       const t0 = performance.now();
       while (!G.qtePressed && d.pedX > 108 && performance.now() - t0 < 4000) await wait(16);
       const intime = G.qtePressed; G.qte = false; updateHUD();
-      d.braking = true; sfx.screech();
+      d.braking = true; d.skidFrom = d.x; sfx.screech();
       const t1 = performance.now();
       while (d.speed > 0 && performance.now() - t1 < 2000) await wait(16);
-      d.speed = 0; G.bumps++;
+      d.speed = 0; d.skidTo = d.x; G.bumps++;
       bubble(d.carObj, 'CARALHO!'); await wait(500); bubble(d.pedObj, 'Calma, moça!');
       await wait(1800);
       await say(intime ? 'Freou na hora. Reflexo de quem joga Diablo.' : 'Freou no último segundo. Ninguém se machucou, só o coração.');
@@ -799,7 +2672,7 @@ const SCENES = {
   },
   cinema: {
     name: 'Cinema · Shopping Sorocaba', music: 'cinema', spawn: [7, 8, 'up'],
-    style: { ground:'carpet', floorA:'#3a1424', floorB:'#4a1a2e', wall:'#1f1027', wallHi:'#2e1a38' },
+    style: { ground:'carpet', floorA:'#3a1424', floorB:'#4a1a2e', wall:'#1f1027', wallHi:'#2e1a38', wainscot:'#2a1430' },
     map: [
       '#XXXXXXXXXXXXX#',
       '#XXXXXXXXXXXXX#',
@@ -878,7 +2751,7 @@ async function takePhoto(){
 }
 async function sitBench(){
   const p = G.player, f = G.flags;
-  Object.assign(p, { x: 10 * TILE + 8, y: 6 * TILE + 11, dir: 'down', moving: false });
+  Object.assign(p, { x: 11 * TILE, y: 6 * TILE + 10, dir: 'down', moving: false, sit: true });
   await wait(400);
   if (!f.banco1){
     await say('Vocês sentaram aqui e ficaram conversando um tempão.');
@@ -888,7 +2761,7 @@ async function sitBench(){
   } else {
     await say('De volta pro mesmo banco. Parece que ele já é de vocês.');
   }
-  p.y = 5 * TILE + 14; updateHUD();
+  p.sit = false; p.y = 5 * TILE + 14; updateHUD();
 }
 async function drinkWater(){
   if (!G.flags.banco1) return say('Um bebedouro. Ainda sem sede.');
@@ -912,7 +2785,7 @@ async function talkBarista(){
   const drink = 'ichigo matcha latte';
   await say(d === 0 ? 'Ichigo matcha latte. O de vocês, né? Lembro da última vez.' : 'Hmm... tem certeza? Da última vez foi ichigo matcha latte. Vou fazer esse, confia.', 'Barista');
   await say('Mas antes, um moço deixou um cartão-fidelidade especial pra você. São 3 perguntas.', 'Barista');
-  const q1 = await choose(`1) Qual palavra é a cara da ${CONFIG.nome}?`, ['Uai', 'Oxi', 'Bah'], 'Barista');
+  const q1 = await choose('1) Qual é sua palavra favorita?', ['boy', 'Oxi', 'pneumultramicroscopiosilicovulcanoconiotico'], 'Barista');
   await say(q1 === 1 ? 'Acertou! Óbvio.' : 'Errou... oxi!', 'Barista');
   await choose('2) Plano perfeito pra um sábado à noite?', ['Dormir', 'Jogar LOL', 'Deixar alguém preso na piscina no The Sims', 'Assistir documentários'], 'Barista');
   await say('Pegadinha: todas valem. Ponto pra você.', 'Barista');
@@ -937,23 +2810,89 @@ async function talkSeguranca(){
   go('carro');
 }
 function drawDrive(){
-  const d = G.drive || { x:0, ped:false };
-  R(0, 0, W, H, '#5fa64d');
-  for (let i = 0; i < 9; i++){ const tx = ((i * 40 - d.x) % 360 + 360) % 360 - 40; R(tx + 6, 22, 4, 18, '#6b4a2b'); R(tx - 2, 4, 20, 20, '#3f6b2a'); R(tx, 6, 16, 16, '#6a9a3a'); R(tx + 3, 9, 1, 1, '#e8d040'); R(tx + 10, 13, 1, 1, '#e8d040'); R(tx + 6, 17, 1, 1, '#e8d040'); }
-  R(0, 40, W, 16, '#ddd3c2'); R(0, 56, W, 2, '#bcb2a2');
-  R(0, 58, W, 68, '#3a3a42');
-  const o = d.x % 24; for (let x = -o; x < W; x += 24) R(x, 91, 12, 2, '#f5c518');
-  R(0, 126, W, 2, '#bcb2a2'); R(0, 128, W, 16, '#ddd3c2');
-  for (let i = 0; i < 9; i++){ const tx = ((i * 40 + 20 - d.x) % 360 + 360) % 360 - 40; R(tx - 2, 146, 20, 14, '#2f6b35'); R(tx, 148, 16, 10, '#3f8a45'); }
+  const d = G.drive || { x:0, ped:false, speed:0 };
+  const wrap = (v, span) => ((v % span) + span) % span;
+  // céu
+  R(0, 0, W, 12, '#8ccdf0'); R(0, 12, W, 10, '#a4daf4'); R(0, 22, W, 10, '#bfe6f6'); R(0, 32, W, 22, '#d4eef6');
+  for (let i = 0; i < 4; i++){
+    const cx = wrap(i * 80 + 20 - d.x * 0.08, 320) - 40, cy = 6 + (i % 2) * 9;
+    R(cx, cy + 3, 30, 5, '#ffffff'); R(cx + 5, cy, 14, 4, '#ffffff'); R(cx + 16, cy + 1, 9, 3, '#ffffff'); R(cx + 2, cy + 7, 26, 1, '#d8eef8');
+  }
+  // prédios ao fundo
+  for (let i = 0; i < 12; i++){
+    const bw = 22 + (hash(i, 1, 5) * 16 | 0), bh = 18 + (hash(i, 2, 5) * 22 | 0), bx = wrap(i * 34 - d.x * 0.3, 408) - 40, by = 56 - bh;
+    const bc = ['#e8c8a0', '#c8d8e0', '#f0e0c8', '#d8b8c0', '#c0d0b0'][i % 5];
+    R(bx - 1, by - 1, bw + 2, bh + 1, shade(bc, -0.45)); R(bx, by, bw, bh, bc); R(bx, by, bw, 2, shade(bc, 0.25));
+    for (let wy = by + 4; wy < 52; wy += 6) for (let wx = bx + 3; wx < bx + bw - 3; wx += 5) R(wx, wy, 3, 3, (hash(wx, wy, 1) > 0.7) ? '#ffe7a0' : shade(bc, -0.3));
+  }
+  // calçada do fundo
+  R(0, 54, W, 10, '#d8ccb4'); for (let x = -wrap(d.x, 12); x < W; x += 12) R(x, 54, 1, 10, '#c4b698'); R(0, 54, W, 1, '#efe6d2');
+  R(0, 64, W, 2, '#9a8e78');
+  // árvores da calçada
+  for (let i = 0; i < 6; i++){
+    const tx = wrap(i * 64 - d.x, 384) - 40;
+    R(tx + 5, 44, 5, 18, '#3e2a18'); R(tx + 6, 44, 3, 18, '#7a5434'); R(tx + 2, 61, 11, 2, 'rgba(40,24,14,.25)');
+    ctx.drawImage(canopy('sibi', i, 40, 30), tx - 13, 16);
+  }
+  // poste
+  for (let i = 0; i < 3; i++){ const lx = wrap(i * 128 + 40 - d.x, 384) - 40; R(lx, 20, 3, 42, '#3a3e48'); R(lx, 20, 1, 42, '#6a707c'); R(lx - 2, 18, 9, 3, '#3a3e48'); R(lx + 4, 21, 4, 2, '#ffe7a0'); }
+  // asfalto
+  R(0, 66, W, 66, '#55535a');
+  for (let i = 0; i < 40; i++){ const sx = wrap(i * 37 - d.x, 480) - 120, sy = 68 + (hash(i, 3) * 62 | 0); if (sx > -2 && sx < W) R(sx, sy, 2, 1, i % 2 ? '#625f68' : '#4a484e'); }
+  R(0, 66, W, 1, '#3e3c42'); R(0, 131, W, 1, '#3e3c42');
+  for (let x = -wrap(d.x, 28); x < W; x += 28) R(x, 98, 14, 2, '#f5d040');
+  if (d.ped){ const zx = Math.round(d.pedX) - 12; for (let y = 70; y < 130; y += 6) R(zx, y, 24, 3, '#e8e4dc'); }
+  // marcas de freada
+  if (d.skidFrom != null){ const a = d.skidFrom - d.x, b = (d.skidTo != null ? d.skidTo : d.x) - d.x; for (const wx of [44, 89]){ const x0 = Math.max(0, wx + a), x1 = Math.min(W, wx + b); if (x1 > x0) R(x0, 125, x1 - x0, 2, 'rgba(20,18,24,.55)'); } }
+  // calçada da frente e canteiro
+  R(0, 132, W, 2, '#9a8e78'); R(0, 134, W, 12, '#e0d4bc'); R(0, 134, W, 1, '#f4ecdc'); for (let x = -wrap(d.x * 1.0, 12); x < W; x += 12) R(x, 134, 1, 12, '#cabd9f');
+  R(0, 146, W, 14, '#3f8a3a');
+  for (let i = 0; i < 14; i++){ const bx = wrap(i * 22 - d.x * 1.3, 308) - 20; R(bx - 1, 145, 20, 15, '#2a6028'); R(bx, 146, 18, 14, '#4fa043'); R(bx + 2, 147, 7, 3, '#7ac85a'); if (i % 3 === 0){ R(bx + 11, 150, 2, 2, '#f5c518'); R(bx + 5, 154, 2, 2, '#ff9ab0'); } }
+  // pedestre
   if (d.ped) drawPerson(d.pedX, d.pedY, 'down', d.walking ? Math.floor(G.t * 8) % 2 : -1, PAL.walker);
-  R(42, 96, 6, 3, OUT); R(62, 96, 6, 3, OUT); R(42, 115, 6, 3, OUT); R(62, 115, 6, 3, OUT);
-  R(38, 98, 36, 18, OUT); R(39, 99, 34, 16, '#b0283c'); R(58, 101, 8, 12, '#9bd0e8'); R(44, 101, 9, 12, '#7a1a2c');
-  R(70, 100, 3, 3, '#ffe066'); R(70, 111, 3, 3, '#ffe066');
-  if (d.braking) { R(37, 100, 2, 3, '#ff3040'); R(37, 111, 2, 3, '#ff3040'); }
+  // carro
+  drawCar(28, 128, d);
+  if (d.braking && d.speed > 5) for (let i = 0; i < 3; i++){ const px = 30 - ((G.t * 90 + i * 9) % 26), py = 118 - ((G.t * 40 + i * 5) % 10); R(px, py, 4, 3, 'rgba(230,230,236,.7)'); }
   if (G.qte && Math.sin(G.t * 14) > -0.3){
-    R(54, 62, 132, 16, OUT); R(55, 63, 130, 14, '#ff7a9c');
-    ctx.fillStyle = OUT; ctx.font = "bold 10px 'Pixelify Sans', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('APERTA A PRA FREAR!', 120, 70.5);
+    R(52, 72, 136, 18, '#5a3a22'); R(53, 73, 134, 16, '#f6e7c1'); R(53, 73, 134, 1, '#fffaf0');
+    ctx.fillStyle = '#b0283c'; ctx.font = "bold 10px 'Pixelify Sans', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('APERTA A PRA FREAR!', 120, 81.5);
+  }
+}
+function drawCar(x, gy, d){
+  const body = '#d0303f', lite = '#f05a68', dark = '#981c2a', o = '#5a0e18', glass = '#8fc8e4', glassD = '#5a8eb0';
+  const bounce = d.speed > 20 ? (Math.floor(G.t * 12) % 2) : 0, y = gy - bounce;
+  R(x + 2, gy - 2, 74, 4, 'rgba(20,18,24,.35)');
+  // cabine (teto e colunas)
+  const cab = r => [x + 14 + Math.max(0, 7 - r), x + 54 + Math.min(r, 10)];
+  for (let r = 0; r < 15; r++){ const [l, rr] = cab(r); R(l - 1, y - 37 + r, rr - l + 2, 1, o); R(l, y - 37 + r, rr - l, 1, r < 2 ? lite : body); }
+  R(x + 22, y - 38, 32, 1, o);
+  // janelas com o Eduardo e a Vitória
+  ctx.save(); ctx.beginPath();
+  for (let r = 2; r < 14; r++){ const [l, rr] = cab(r); ctx.rect(l + 2, y - 37 + r, x + 35 - (l + 2), 1); ctx.rect(x + 38, y - 37 + r, rr - 2 - (x + 38), 1); }
+  ctx.clip();
+  R(x + 10, y - 36, 60, 13, glass);
+  ctx.drawImage(spriteFor(PAL.edu, 'right', -1), x + 21 - SPR_OX, y - 37 - SPR_OY);
+  ctx.drawImage(spriteFor(PAL.vitoria, 'right', -1), x + 41 - SPR_OX, y - 37 - SPR_OY);
+  R(x + 10, y - 35, 60, 2, 'rgba(255,255,255,.3)'); for (let r = 0; r < 8; r++) R(x + 56 + r, y - 33 + r, 2, 1, 'rgba(255,255,255,.35)');
+  ctx.restore();
+  R(x + 35, y - 35, 3, 13, body); R(x + 35, y - 35, 1, 13, o);
+  // carroceria
+  R(x - 1, y - 23, 80, 16, o);
+  R(x, y - 22, 78, 14, body); R(x, y - 22, 78, 2, lite); R(x, y - 11, 78, 3, dark);
+  R(x + 2, y - 18, 74, 1, shade(body, 0.12));
+  R(x + 36, y - 20, 1, 11, dark); R(x + 28, y - 17, 4, 1, o); R(x + 44, y - 17, 4, 1, o);
+  R(x + 76, y - 20, 3, 4, '#fff4c0'); R(x + 76, y - 20, 1, 4, '#e8c860');
+  R(x - 1, y - 20, 3, 4, d.braking ? '#ff2030' : '#a01828'); if (d.braking) R(x - 6, y - 21, 5, 6, 'rgba(255,40,50,.35)');
+  R(x + 60, y - 27, 5, 4, o); R(x + 61, y - 26, 3, 2, glassD);
+  R(x - 1, y - 8, 80, 2, '#34343e'); R(x + 72, y - 9, 7, 2, '#c8c8d0'); R(x - 1, y - 9, 6, 2, '#c8c8d0');
+  // rodas redondas
+  for (const wx of [x + 16, x + 61]){
+    R(wx - 8, y - 14, 17, 8, o);
+    for (let dy = -5; dy <= 5; dy++){ const hw = Math.round(Math.sqrt(30.5 - dy * dy)); R(wx - hw, y - 6 + dy, hw * 2 + 1, 1, '#18161c'); }
+    for (let dy = -3; dy <= 3; dy++){ const hw = Math.round(Math.sqrt(10 - dy * dy)); R(wx - hw, y - 6 + dy, hw * 2 + 1, 1, '#9a9aa6'); }
+    R(wx - 1, y - 7, 3, 3, '#d4d4dc'); R(wx, y - 6, 1, 1, '#4a4a54');
+    const a = (d.x / 5) % 4 | 0, sp = [[0, -2], [2, 0], [0, 2], [-2, 0]][a]; R(wx + sp[0], y - 6 + sp[1], 1, 1, '#4a4a54');
   }
 }
 /* ========================= batalha no cinema ========================= */
@@ -1104,9 +3043,41 @@ async function catTalk(e){
 /* ========================= diálogo ========================= */
 const D = { active:false, full:'', i:0, timer:null, opts:null, sel:0, resolve:null, typing:false };
 const $dlg = $('dialog'), $who = $('dWho'), $text = $('dText'), $choices = $('dChoices'), $next = $('dNext');
+const $por = $('dPortrait'), pctx = $por.getContext('2d');
+// escala inteira: cada pixel do jogo vira um bloco exato de pixels da tela (nada de pixels de 2 e 3 misturados)
+function fitScreen(){
+  const dpr = window.devicePixelRatio || 1;
+  const availW = Math.min(document.documentElement.clientWidth - 14, 960);
+  const availH = Math.max(240, window.innerHeight - 150);
+  let k = Math.floor(Math.min(availW / 240, availH / 160) * dpr) / dpr;
+  if (k * 240 > availW + 0.5 && k > 1 / dpr) k -= 1 / dpr;
+  k = Math.max(k, 1 / dpr);
+  const game = $('game');
+  game.style.width = (240 * k) + 'px'; game.style.height = (160 * k) + 'px';
+  $por.style.width = (20 * k) + 'px'; $por.style.height = (20 * k) + 'px';
+  for (const id of ['screen']) $(id).style.width = 'max-content';
+  document.querySelectorAll('.hud').forEach(el => { el.style.maxWidth = (240 * k + 10) + 'px'; });
+}
+addEventListener('resize', fitScreen); fitScreen();
+function drawPortrait(who){
+  const map = { [CONFIG.nome]: PAL.vitoria, [CONFIG.autor]: PAL.edu, Atendente: PAL.atendente, Barista: PAL.barista, Bruxa: PAL.bruxa,
+    Fantasma: PAL.fantasma, 'Segurança': PAL.seguranca, Pedestre: PAL.walker, Amiga: PAL.amiga };
+  const note = !!who && who.startsWith('Bilhete');
+  const pal = who ? (map[who] || (G.talkingTo && G.talkingTo.pal)) : null;
+  if (!pal && !note){ $por.hidden = true; return; }
+  $por.hidden = false;
+  const prev = ctx; ctx = pctx;
+  pctx.clearRect(0, 0, 20, 20); R(0, 0, 20, 20, '#f0dcae'); R(0, 14, 20, 6, '#e3cc98');
+  if (note){
+    R(4, 2, 12, 16, '#8a6a4a'); R(5, 3, 10, 14, '#fffaf0'); R(5, 3, 10, 1, '#f0e4cc');
+    for (let r = 6; r < 12; r += 2) R(6, r, 8, 1, '#c9b89a');
+    drawHeart(7, 12, '#e0566f');
+  } else drawBust(pal);
+  ctx = prev;
+}
 function openDialog(text, who, opts, resolve){
   Object.assign(D, { active:true, full:text, i:0, opts, sel:0, resolve, typing:true });
-  $dlg.hidden = false; $who.textContent = who || ''; $who.hidden = !who;
+  $dlg.hidden = false; $who.textContent = who || ''; $who.hidden = !who; drawPortrait(who);
   $text.textContent = ''; $choices.innerHTML = ''; $next.hidden = true;
   clearInterval(D.timer);
   D.timer = setInterval(() => {
@@ -1138,7 +3109,7 @@ function confirmDialog(){
 const say = (text, who) => new Promise(r => openDialog(text, who, null, r));
 const choose = (text, opts, who) => new Promise(r => openDialog(text, who, opts, r));
 $dlg.addEventListener('click', () => { if (D.active && (D.typing || !D.opts)) advance(); });
-async function run(fn){ G.scripting = true; try { await fn(); } finally { G.scripting = false; updateHUD(); } }
+async function run(fn){ G.scripting = true; try { await fn(); } finally { G.scripting = false; G.talkingTo = null; updateHUD(); } }
 
 /* ========================= HUD ========================= */
 let bannerTimer = null;
@@ -1247,7 +3218,7 @@ function frontEntity(){
 function interact(){
   const { e, tile } = frontEntity();
   if (e){
-    if (e.kind === 'npc') e.dir = OPP[G.player.dir];
+    if (e.kind === 'npc'){ e.dir = OPP[G.player.dir]; G.talkingTo = e; }
     if (e.kind === 'cat') return run(() => catTalk(e));
     return run(() => e.talk(e));
   }
@@ -1330,7 +3301,7 @@ function update(dt){
     d.x += d.speed * dt;
     if (d.ped){
       d.pedX -= d.speed * dt;
-      const target = d.pedWalk ? 175 : 110;
+      const target = d.pedWalk ? 180 : 116;
       d.walking = d.pedY < target;
       if (d.walking) d.pedY = Math.min(target, d.pedY + 34 * dt);
     }
@@ -1370,23 +3341,26 @@ function render(){
         if (!e.open()) R(e.x + 10, e.y + 9, 2, 2, '#f5c518'); else drawArrow(e.x + 8, e.y - 9, 'down');
       } else if (e.open() && (!e.arrow || e.arrow())) drawArrow(e.x + 9, e.y + e.h / 2, 'right');
     }
-    if (e.kind === 'flower' && !e.got) drawFlowerPickup(e.x, e.y);
   }
-  const list = G.ents.filter(e => e.kind === 'npc' || e.kind === 'cat' || e.kind === 'fly');
-  if (G.state !== 'title') list.push({ kind:'player', x: G.player.x, y: G.player.y });
+  const list = G.ents.filter(e => e.kind === 'npc' || e.kind === 'cat' || e.kind === 'fly').map(e => ({ e, y: e.y }));
+  if (G.state !== 'title') list.push({ e: { kind:'player', x: G.player.x, y: G.player.y }, y: G.player.y + (G.player.sit ? 6 : 0) });
+  for (let ty = 0; ty < ROWS; ty++) for (let tx = 0; tx < COLS; tx++){ const ch = G.map[ty][tx]; if (PROPS.has(ch)) list.push({ prop: ch, tx, ty, y: propSortY(ch, tx, ty) }); }
   list.sort((a, b) => a.y - b.y);
-  for (const e of list){
+  for (const it of list){
+    if (it.prop){ drawProp(it.prop, it.tx, it.ty); continue; }
+    const e = it.e;
     if (e.kind === 'player' && G.boss && G.boss.inv > 0 && Math.floor(G.t * 15) % 2) continue;
-    if (e.kind === 'player') drawPerson(G.player.x, G.player.y, G.player.dir, G.player.moving ? Math.floor(G.player.anim) % 2 : -1, PAL.vitoria);
+    if (e.kind === 'player') drawPerson(G.player.x, G.player.y, G.player.dir, G.player.moving ? Math.floor(G.player.anim) % 2 : -1, PAL.vitoria, G.player.sit);
     else if (e.kind === 'npc'){
       drawPerson(e.x, e.y, e.dir, e.walker ? Math.floor(e.anim) % 2 : -1, e.pal);
-      if (e.diamond) drawDiamond(e.x, e.y - 27);
-      if (e.quest && e.quest() && G.state === 'play') drawBang(e.x, e.y - 30);
+      if (e.diamond) drawDiamond(e.x, e.y - 40);
+      if (e.quest && e.quest() && G.state === 'play') drawBang(e.x, Math.max(2, e.y - 44));
     }
     else if (e.kind === 'cat') drawCat(e.x, e.y, e.col, e.eye);
     else if (e.kind === 'fly') drawButterfly(e.x, e.y - 18);
   }
-  drawCanopies();
+  for (const e of G.ents) if (e.kind === 'flower' && !e.got) drawFlowerPickup(e.x, e.y);
+  if (G.scene.drawTop) G.scene.drawTop();
   drawBoss();
   for (const q of G.parts){
     if (q.k === 'heart') drawHeart(q.x, q.y, q.c);
@@ -1395,7 +3369,7 @@ function render(){
   // indicador de "A" na frente
   if (G.state === 'play' && !D.active && !G.scripting && !G.trans){
     const { e } = frontEntity();
-    if (e){ const bx = e.x, by = e.y - (e.kind === 'fly' ? 34 : e.kind === 'cat' ? 18 : 26); R(bx - 4, by - 4, 9, 9, OUT); R(bx - 3, by - 3, 7, 7, '#ff7a9c');
+    if (e){ const bx = e.x, by = Math.max(6, e.y - (e.kind === 'fly' ? 34 : e.kind === 'cat' ? 18 : 38)); R(bx - 4, by - 4, 9, 9, OUT); R(bx - 3, by - 3, 7, 7, '#ff7a9c');
       ctx.fillStyle = OUT; ctx.font = "bold 7px 'Pixelify Sans', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('A', bx + 0.5, by + 0.5); }
   }
   drawBubbles();
@@ -1411,7 +3385,7 @@ function render(){
 function drawBubbles(){
   ctx.font = "8px 'Pixelify Sans', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const b of G.bubbles){
-    const src = b.who, bx = Math.round(src.x), by = Math.round(src.y) - (src.kind === 'cat' ? 18 : 26) - (1.6 - b.t) * 4;
+    const src = b.who, bx = Math.round(src.x), by = Math.max(7, Math.round(src.y) - (src.kind === 'cat' ? 18 : 38) - (1.6 - b.t) * 4);
     const w = Math.ceil(ctx.measureText(b.text).width) + 8;
     const x0 = Math.max(1, Math.min(W - w - 1, bx - w / 2));
     R(x0 - 1, by - 6, w + 2, 12, OUT); R(x0, by - 5, w, 10, '#fff8ea'); R(bx - 1, by + 5, 3, 2, '#fff8ea');
